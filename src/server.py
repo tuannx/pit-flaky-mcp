@@ -2,8 +2,9 @@
 """pit-flaky-mcp — MCP server (stdio, JSON-RPC) exposing deterministic
 PIT/flaky analysis tools. Stdlib only; all logic lives in core.py.
 
-Tools (v0.2): pit_run (run-plan builder; execution honestly marked),
-pit_report_parse, flaky_predict, mutant_stability_check, fork_scan.
+Tools: pit_run (run-plan builder; execution honestly marked),
+pit_report_parse, flaky_predict, mutant_stability_check, fork_scan,
+pytest_flaky_hunt (v0.5: K-run flaky classification for Python suites).
 
 Run:  python3 src/server.py        (speaks MCP over stdin/stdout)
 Test: python3 -m unittest discover -s tests -v   (from repo root)
@@ -65,6 +66,22 @@ TOOLS = [
         },
     },
     {
+        "name": "pytest_flaky_hunt",
+        "description": "Hunt flaky tests in a Python suite: run the target K times in parallel (isolated per-run dirs), parse each run's JUnit XML, and classify every test deterministically as STABLE_PASS / STABLE_FAIL / FLAKY / UNKNOWN (DESIGN.md T1-T9). Requires an interpreter with pytest installed (the 'python' argument; pytest is a target-runtime tool, not a server dependency). A timed-out run labels every test UNKNOWN/RUN_TIMEOUT — a timeout is never evidence.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target": {"type": "string", "description": "Test target path or node id passed to pytest"},
+                "runs": {"type": "integer", "description": "K repetitions (>= 2)"},
+                "timeout_seconds": {"type": "integer"},
+                "python": {"type": "string", "description": "Interpreter with pytest installed (default: the server's own interpreter)"},
+                "command_template": {"type": "array", "items": {"type": "string"}, "description": "Advanced: argv template with {target} and {xml} placeholders replacing the pytest command; any runner writing JUnit XML to {xml} in its cwd works"},
+                "extra_args": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["target"],
+        },
+    },
+    {
         "name": "fork_scan",
         "description": "Scan fork metadata ({repo, language, build, test_paths}) and report PIT eligibility, ranked deterministically (eligible first, then test-path count, then name).",
         "inputSchema": {
@@ -91,6 +108,13 @@ def call_tool(name, args):
         return core.mutant_stability_check(
             args["mutant_id"], args["runs"],
             control_runs=args.get("control_runs"), test=args.get("test", ""))
+    if name == "pytest_flaky_hunt":
+        return core.pytest_flaky_hunt(
+            args["target"], k=args.get("runs", 3),
+            python=args.get("python"),
+            timeout_seconds=args.get("timeout_seconds", 600),
+            command_template=args.get("command_template"),
+            extra_args=args.get("extra_args"))
     if name == "fork_scan":
         return core.fork_scan(args["forks"])
     raise ValueError(f"unknown tool: {name}")
@@ -103,7 +127,7 @@ def handle(msg):
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": "2024-11-05",
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "pit-flaky-mcp", "version": "0.4.0"}}}
+            "serverInfo": {"name": "pit-flaky-mcp", "version": "0.5.0"}}}
     if method == "notifications/initialized":
         return None
     if method == "tools/list":

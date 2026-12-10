@@ -14,6 +14,7 @@ import concurrent.futures
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
@@ -457,3 +458,230 @@ def collect_run_reports(exec_result, report_name="mutations.xml"):
             reports.append({"mutations": [], "counts_by_status": {}})
         statuses.append({"key": r["key"], "status": r["status"]})
     return {"reports": reports, "job_statuses": statuses}
+
+
+# ---------------- Pytest axis (v0.5): K-run flaky hunt for Python suites ----
+# The same idea as the PIT axis, generalized from mutation reports to
+# plain test outcomes: run a Python test suite K times (in parallel, via
+# run_parallel_jobs), collect per-test outcomes from each run's JUnit
+# XML, and classify every test deterministically. The classifier is
+# runner-agnostic — it consumes per-run outcome dicts, however produced.
+# Rules T1-T9 are documented in DESIGN.md; the PIT-side R1-R9 semantics
+# are untouched.
+
+T_PASS = "PASS"
+T_FAIL = "FAIL"
+T_ERROR = "ERROR"
+T_SKIPPED = "SKIPPED"
+T_MISSING = "MISSING"
+
+STABLE_PASS = "STABLE_PASS"
+STABLE_FAIL = "STABLE_FAIL"
+FLAKY = "FLAKY"
+UNKNOWN = "UNKNOWN"
+
+RUN_OK = "OK"
+RUN_TIMEOUT = "TIMEOUT"
+RUN_FAILED = "FAILED"
+RUN_ERROR = "ERROR"
+
+
+def parse_junit_xml(xml_text):
+    """Parse one run's JUnit XML report (pytest --junitxml, surefire, ...)
+    into per-test outcomes.
+
+    Returns {"tests": {test_id: PASS|FAIL|ERROR|SKIPPED},
+             "counts_by_outcome": {outcome: n}}.
+    test_id is "<classname>::<name>". A testcase carrying several result
+    elements resolves by fixed precedence ERROR > FAILURE > SKIPPED >
+    PASS; a duplicated testcase in one report is last-wins. Raises
+    ValueError on malformed XML or a non-JUnit root element.
+    """
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as e:
+        raise ValueError(f"malformed JUnit XML: {e}") from e
+    if root.tag not in ("testsuite", "testsuites"):
+        raise ValueError(f"not a JUnit report: root element is <{root.tag}>, "
+                         "expected <testsuite> or <testsuites>")
+    tests = {}
+    for case in root.iter("testcase"):
+        test_id = f"{case.get('classname', '')}::{case.get('name', '')}"
+        if case.find("error") is not None:
+            outcome = T_ERROR
+        elif case.find("failure") is not None:
+            outcome = T_FAIL
+        elif case.find("skipped") is not None:
+            outcome = T_SKIPPED
+        else:
+            outcome = T_PASS
+        tests[test_id] = outcome
+    return {"tests": tests,
+            "counts_by_outcome": dict(Counter(tests.values()))}
+
+
+def classify_test_outcomes(test_id, outcomes, run_statuses=None):
+    """Classify one test from its per-run outcomes. Rules T1..T9 from
+    DESIGN.md, in order.
+
+    outcomes: [PASS|FAIL|ERROR|SKIPPED|MISSING, ...], one per run, in
+    canonical run order. run_statuses: optional per-run execution status
+    (OK|TIMEOUT|FAILED|ERROR) aligned with outcomes.
+    Returns {"test_id", "label", "reason", "outcomes", "evidence"}.
+    """
+    outcomes = list(outcomes)
+    counts = Counter(outcomes)
+    evidence = {
+        "k": len(outcomes),
+        "passes": counts.get(T_PASS, 0),
+        "fails": counts.get(T_FAIL, 0),
+        "errors": counts.get(T_ERROR, 0),
+        "skipped": counts.get(T_SKIPPED, 0),
+        "missing": counts.get(T_MISSING, 0),
+    }
+    bad = evidence["fails"] + evidence["errors"]
+
+    def verdict(label, reason):
+        return {"test_id": test_id, "label": label, "reason": reason,
+                "outcomes": outcomes, "evidence": evidence}
+
+    # T1: not enough repetitions to say anything deterministic.
+    if len(outcomes) < 2:
+        return verdict(UNKNOWN, "INSUFFICIENT_RUNS")
+    # T2: a run that timed out yields no trustworthy outcomes at all.
+    if run_statuses and RUN_TIMEOUT in run_statuses:
+        return verdict(UNKNOWN, "RUN_TIMEOUT")
+    # T3: the test is absent from at least one completed run's report.
+    if evidence["missing"] > 0:
+        return verdict(UNKNOWN, "MISSING_OUTCOME")
+    # T4: passed in some runs, failed/errored in others -> unstable.
+    if evidence["passes"] > 0 and bad > 0:
+        return verdict(FLAKY, "OUTCOME_INSTABILITY")
+    # T5: failed or errored in every run.
+    if bad == len(outcomes):
+        return verdict(STABLE_FAIL, "FAILED_EVERY_RUN")
+    # T6: passed in every run.
+    if evidence["passes"] == len(outcomes):
+        return verdict(STABLE_PASS, "PASSED_EVERY_RUN")
+    # T7: never passed; failed/errored whenever it actually ran.
+    if bad > 0 and evidence["passes"] == 0:
+        return verdict(STABLE_FAIL, "FAILED_WHENEVER_IT_RAN")
+    # T8: skipped in every run — it never executed, so nothing is known.
+    if evidence["skipped"] == len(outcomes):
+        return verdict(UNKNOWN, "NEVER_EXECUTED")
+    # T9: passed whenever it ran, but skipped in some runs.
+    if evidence["passes"] > 0:
+        return verdict(UNKNOWN, "PARTIALLY_SKIPPED")
+    return verdict(UNKNOWN, "UNCLASSIFIED_PATTERN")
+
+
+def classify_test_runs(per_run_outcomes, run_statuses=None):
+    """Classify every test over K runs. per_run_outcomes: a list of
+    {test_id: outcome} dicts (one per run, canonical order), e.g. from
+    parse_junit_xml. A test absent from a run counts MISSING for that
+    run. Results are sorted by test_id — a pure function of the inputs.
+
+    pipeline_verdict: any STABLE_FAIL -> block (a real, reproducible
+    failure); else any FLAKY or UNKNOWN -> warn; else pass.
+    """
+    run_statuses = (list(run_statuses) if run_statuses is not None
+                    else [RUN_OK] * len(per_run_outcomes))
+    test_ids = sorted({t for run in per_run_outcomes for t in run})
+    results = []
+    for test_id in test_ids:
+        outcomes = [run.get(test_id, T_MISSING) for run in per_run_outcomes]
+        results.append(classify_test_outcomes(test_id, outcomes,
+                                              run_statuses))
+    counts = dict(Counter(r["label"] for r in results))
+    if counts.get(STABLE_FAIL, 0) > 0:
+        pipeline = "block"
+    elif counts.get(FLAKY, 0) > 0 or counts.get(UNKNOWN, 0) > 0:
+        pipeline = "warn"
+    else:
+        pipeline = "pass"
+    return {"results": results, "counts_by_label": counts,
+            "pipeline_verdict": pipeline}
+
+
+def pytest_flaky_hunt(target, k=3, python=None, timeout_seconds=600,
+                      max_workers=None, work_root=None,
+                      command_template=None, extra_args=None):
+    """Hunt flaky tests in a Python suite: run it K times in parallel
+    via run_parallel_jobs (each run isolated in its own output dir),
+    parse each run's JUnit XML, and classify every test with
+    classify_test_runs. The merge is canonical (runs ordered by key,
+    results sorted by test_id), so the returned dict — which contains
+    no timings — is byte-identical for identical run outcomes,
+    regardless of completion order.
+
+    Default runner command per run:
+        [python, -m, pytest, target, --junitxml=results.xml, -q,
+         -p no:cacheprovider, *extra_args]
+    executed with the run's output dir as cwd, so results.xml lands in
+    that dir. `python` defaults to the interpreter running this process;
+    pass the path of an interpreter that has pytest installed to hunt
+    with a different environment. pytest is a target-runtime tool, not
+    a dependency of this server (src/ stays stdlib-only).
+
+    command_template (advanced): an argv list with {target} and {xml}
+    placeholders, used instead of the pytest command — any runner that
+    writes JUnit XML to {xml} in its cwd plugs into the same classifier.
+
+    A run whose process exits non-zero (e.g. pytest exit 1 = tests
+    failed) still counts as a completed run when it produced a parseable
+    report; a timed-out run is discarded wholesale and every test is
+    labelled UNKNOWN/RUN_TIMEOUT (T2) — a timeout is never evidence.
+    """
+    if k < 2:
+        raise ValueError("k (runs) must be >= 2 for any deterministic verdict")
+    xml_name = "results.xml"
+    if command_template is not None:
+        template = [str(a).replace("{target}", str(target))
+                    .replace("{xml}", xml_name) for a in command_template]
+        runner = "custom"
+    else:
+        template = [python or sys.executable, "-m", "pytest", str(target),
+                    f"--junitxml={xml_name}", "-q", "-p", "no:cacheprovider"]
+        template += [str(a) for a in (extra_args or [])]
+        runner = "pytest"
+    jobs = [{"key": f"run-{i + 1:02d}", "command": list(template),
+             "timeout_seconds": timeout_seconds} for i in range(k)]
+    exec_result = run_parallel_jobs(jobs, max_workers=max_workers,
+                                    work_root=work_root)
+    per_run, run_records = [], []
+    for r in exec_result["results"]:  # canonical order, not completion
+        outcomes, reported = {}, None
+        if r["status"] != JOB_TIMEOUT:
+            path = os.path.join(r["output_dir"], xml_name)
+            if os.path.exists(path):
+                try:
+                    with open(path) as fh:
+                        parsed = parse_junit_xml(fh.read())
+                    outcomes = parsed["tests"]
+                    reported = len(outcomes)
+                except ValueError:
+                    outcomes, reported = {}, None
+        if r["status"] == JOB_TIMEOUT:
+            run_status = RUN_TIMEOUT
+        elif reported is not None:
+            run_status = RUN_OK
+        elif r["status"] == JOB_OK:
+            run_status = RUN_FAILED  # exited clean but produced no report
+        else:
+            run_status = r["status"]  # FAILED or ERROR, and no report
+        per_run.append(outcomes)
+        run_records.append({"key": r["key"], "job_status": r["status"],
+                            "run_status": run_status,
+                            "tests_reported": reported})
+    run_statuses = [rec["run_status"] for rec in run_records]
+    classified = classify_test_runs(per_run, run_statuses)
+    return {
+        "target": str(target),
+        "runner": runner,
+        "k": k,
+        "workers": exec_result["workers"],
+        "runs": run_records,
+        "results": classified["results"],
+        "counts_by_label": classified["counts_by_label"],
+        "pipeline_verdict": classified["pipeline_verdict"],
+    }

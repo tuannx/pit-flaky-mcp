@@ -26,7 +26,11 @@ pit-flaky-mcp (mutation axis).
 | `tests/test_mcp_smoke.py` | v0.3 MCP stdio protocol smoke test |
 | `tests/test_v04.py` | v0.4 parallel-layer tests (determinism, failure isolation, worker cap) |
 | `scripts/self_dogfood.py` | Runs the repo's own suite K times through the stability classifier; `--parallel` / `--compare` modes in v0.4 |
-| `dogfood/` | Recorded dogfood evidence (self K=5 JSON, quickperf PIT attempt) |
+| `tests/test_v05.py` | v0.5 pytest-axis tests (JUnit parser, T1–T9 classifier, hash-pinned hunt, real-pytest fixture hunt) |
+| `scripts/pytest_hunt_dogfood.py` | v0.5 dogfood: hunts the repo's own suite and the seeded fixture at K, seq vs parallel |
+| `fixtures/flaky/` | Seeded fixture suite: one stable pass, one stable fail, one counter-parity flaky, one state-dependent test |
+| `fixtures/fake_junit_runner.py` | Fake JUnit-producing runner so the hunt pipeline is testable without pytest |
+| `dogfood/` | Recorded dogfood evidence (self K=5 JSON, parallel K=5 JSON, pytest-hunt K=3 JSON, quickperf PIT attempt) |
 | `fixtures/sample-pit-report.xml` | Sample PIT XML report used by the parser tests |
 | `UPSTREAM-CONTRIBUTION-DRAFT.md` | **Unpublished draft** pitest feature proposal — do not post without Tony's approval |
 
@@ -167,6 +171,52 @@ real (peak concurrency measured from job timestamps == cap of 2);
 output hash constant across 5 repeated parallel runs whose jobs sleep
 random durations (completion order varies, output does not).
 
+## v0.5 (pytest axis, 2026-12-10)
+
+The K-run classification is generalized from PIT mutation reports to
+plain Python test suites — new MCP tool **`pytest_flaky_hunt`** (sixth
+tool; server version 0.5.0):
+
+- **Runner:** the target runs K times in parallel via the v0.4 executor
+  (isolated per-run output dirs), each run producing a JUnit XML report
+  (`pytest --junitxml`). pytest is a *target-runtime* tool, not a server
+  dependency — `src/` remains stdlib-only, the hunt takes the path of an
+  interpreter that has pytest, and any other runner that writes JUnit
+  XML plugs into the same classifier via `command_template`.
+- **Classifier (DESIGN.md T1–T9):** every test is labelled
+  `STABLE_PASS` (passed all K runs), `STABLE_FAIL` (failed/errored all
+  K), `FLAKY` (mixed outcomes), or `UNKNOWN` (a run timed out → the
+  whole run is discarded, T2; a test missing from a run's report, T3;
+  too few runs; never executed; partially skipped). A run whose process
+  exits non-zero (pytest exit 1 = tests failed) still counts as a
+  completed run when it produced a parseable report. Results are sorted
+  by test id and the hunt output contains no timings, so it is
+  byte-identical for identical outcomes regardless of completion order
+  (hash-pinned in `tests/test_v05.py` over a fake JUnit runner).
+- **Dogfood** (`scripts/pytest_hunt_dogfood.py`, evidence
+  `dogfood/pytest-hunt-k3.json`, real pytest 9.2.0, K=3):
+  - The repo's own 95-test suite hunted: **all 95 tests
+    `STABLE_PASS`**; sequential and parallel hunts identical apart from
+    the worker count (same classification SHA-256
+    `b073d69f9c28c68991796a721ea200a4670e40ac03a99b6e719e9ad4ea233aa5`).
+    Wall-clock: sequential **75.713 s** → parallel **17.464 s**
+    (3 workers), speedup **4.335×**.
+  - The seeded fixture (`fixtures/flaky/`: stable pass, stable fail,
+    counter-parity flaky, state-dependent marker) hunted in both modes:
+    **all four labels correct in both**. Sequential outcomes land in run
+    order (`[PASS, FAIL, PASS]` / `[PASS, FAIL, FAIL]`); parallel
+    outcomes are permuted (`[FAIL, PASS, PASS]` / `[FAIL, FAIL, PASS]`)
+    because whichever run grabs the shared counter/marker first varies
+    — the labels are invariant, which is exactly the claim. Fixture
+    wall-clock: sequential 4.695 s → parallel 2.410 s (1.948×).
+
+**Tests — 95 total, all passing** (`tests/test_v05.py` added; the two
+real-pytest fixture tests skip when pytest is not installed for the
+interpreter running the suite, and run in CI where it is): JUnit parser
+(precedence, duplicates, malformed input), every T-rule, missing test
+in one run, run timeout at both classifier and hunt level, pinned hunt
+hash, parallel ≡ sequential hunt output.
+
 ## Overall verdict
 
 `warn` — v0.3 raises every leg that can be proven in this environment to
@@ -180,4 +230,7 @@ continues to mark `executed: false` — that changes only when a real PIT
 report exists. v0.4's parallel layer is `pass` on its own evidence
 (70/70 tests; measured 2.003× dogfood speedup with byte-identical
 classification), and does not change this verdict: the outstanding gap
-is still real PIT execution, not parallelism.
+is still real PIT execution, not parallelism. v0.5's pytest axis is
+`pass` on its own evidence (95/95 tests; real-pytest dogfood hunts of
+both the repo suite and the seeded fixture at K=3, all labels correct,
+sequential ≡ parallel), and likewise does not change this verdict.

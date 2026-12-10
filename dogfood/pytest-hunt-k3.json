@@ -1,0 +1,201 @@
+{
+  "fixture_hunt": {
+    "expected_labels": {
+      "test_flaky_fixture::test_flaky_counter_parity": "FLAKY",
+      "test_flaky_fixture::test_stable_fail": "STABLE_FAIL",
+      "test_flaky_fixture::test_stable_pass": "STABLE_PASS",
+      "test_flaky_fixture::test_state_dependent_marker": "FLAKY"
+    },
+    "labels_correct_both_modes": true,
+    "parallel": {
+      "labels": {
+        "test_flaky_fixture::test_flaky_counter_parity": "FLAKY",
+        "test_flaky_fixture::test_stable_fail": "STABLE_FAIL",
+        "test_flaky_fixture::test_stable_pass": "STABLE_PASS",
+        "test_flaky_fixture::test_state_dependent_marker": "FLAKY"
+      },
+      "results": [
+        {
+          "evidence": {
+            "errors": 0,
+            "fails": 1,
+            "k": 3,
+            "missing": 0,
+            "passes": 2,
+            "skipped": 0
+          },
+          "label": "FLAKY",
+          "outcomes": [
+            "FAIL",
+            "PASS",
+            "PASS"
+          ],
+          "reason": "OUTCOME_INSTABILITY",
+          "test_id": "test_flaky_fixture::test_flaky_counter_parity"
+        },
+        {
+          "evidence": {
+            "errors": 0,
+            "fails": 3,
+            "k": 3,
+            "missing": 0,
+            "passes": 0,
+            "skipped": 0
+          },
+          "label": "STABLE_FAIL",
+          "outcomes": [
+            "FAIL",
+            "FAIL",
+            "FAIL"
+          ],
+          "reason": "FAILED_EVERY_RUN",
+          "test_id": "test_flaky_fixture::test_stable_fail"
+        },
+        {
+          "evidence": {
+            "errors": 0,
+            "fails": 0,
+            "k": 3,
+            "missing": 0,
+            "passes": 3,
+            "skipped": 0
+          },
+          "label": "STABLE_PASS",
+          "outcomes": [
+            "PASS",
+            "PASS",
+            "PASS"
+          ],
+          "reason": "PASSED_EVERY_RUN",
+          "test_id": "test_flaky_fixture::test_stable_pass"
+        },
+        {
+          "evidence": {
+            "errors": 0,
+            "fails": 2,
+            "k": 3,
+            "missing": 0,
+            "passes": 1,
+            "skipped": 0
+          },
+          "label": "FLAKY",
+          "outcomes": [
+            "FAIL",
+            "FAIL",
+            "PASS"
+          ],
+          "reason": "OUTCOME_INSTABILITY",
+          "test_id": "test_flaky_fixture::test_state_dependent_marker"
+        }
+      ],
+      "wall_clock_seconds": 2.41
+    },
+    "sequential": {
+      "labels": {
+        "test_flaky_fixture::test_flaky_counter_parity": "FLAKY",
+        "test_flaky_fixture::test_stable_fail": "STABLE_FAIL",
+        "test_flaky_fixture::test_stable_pass": "STABLE_PASS",
+        "test_flaky_fixture::test_state_dependent_marker": "FLAKY"
+      },
+      "results": [
+        {
+          "evidence": {
+            "errors": 0,
+            "fails": 1,
+            "k": 3,
+            "missing": 0,
+            "passes": 2,
+            "skipped": 0
+          },
+          "label": "FLAKY",
+          "outcomes": [
+            "PASS",
+            "FAIL",
+            "PASS"
+          ],
+          "reason": "OUTCOME_INSTABILITY",
+          "test_id": "test_flaky_fixture::test_flaky_counter_parity"
+        },
+        {
+          "evidence": {
+            "errors": 0,
+            "fails": 3,
+            "k": 3,
+            "missing": 0,
+            "passes": 0,
+            "skipped": 0
+          },
+          "label": "STABLE_FAIL",
+          "outcomes": [
+            "FAIL",
+            "FAIL",
+            "FAIL"
+          ],
+          "reason": "FAILED_EVERY_RUN",
+          "test_id": "test_flaky_fixture::test_stable_fail"
+        },
+        {
+          "evidence": {
+            "errors": 0,
+            "fails": 0,
+            "k": 3,
+            "missing": 0,
+            "passes": 3,
+            "skipped": 0
+          },
+          "label": "STABLE_PASS",
+          "outcomes": [
+            "PASS",
+            "PASS",
+            "PASS"
+          ],
+          "reason": "PASSED_EVERY_RUN",
+          "test_id": "test_flaky_fixture::test_stable_pass"
+        },
+        {
+          "evidence": {
+            "errors": 0,
+            "fails": 2,
+            "k": 3,
+            "missing": 0,
+            "passes": 1,
+            "skipped": 0
+          },
+          "label": "FLAKY",
+          "outcomes": [
+            "PASS",
+            "FAIL",
+            "FAIL"
+          ],
+          "reason": "OUTCOME_INSTABILITY",
+          "test_id": "test_flaky_fixture::test_state_dependent_marker"
+        }
+      ],
+      "wall_clock_seconds": 4.695
+    },
+    "target": "fixtures/flaky/"
+  },
+  "k": 3,
+  "python": "/tmp/pytest-venv/bin/python",
+  "repo_suite_hunt": {
+    "all_stable_pass": true,
+    "counts_by_label": {
+      "STABLE_PASS": 95
+    },
+    "identical_apart_from_workers": true,
+    "parallel": {
+      "sha256": "b073d69f9c28c68991796a721ea200a4670e40ac03a99b6e719e9ad4ea233aa5",
+      "wall_clock_seconds": 17.464,
+      "workers": 3
+    },
+    "sequential": {
+      "sha256": "b073d69f9c28c68991796a721ea200a4670e40ac03a99b6e719e9ad4ea233aa5",
+      "wall_clock_seconds": 75.713,
+      "workers": 1
+    },
+    "speedup": 4.335,
+    "target": "tests/",
+    "tests_found": 95
+  },
+  "verdict": "pass"
+}

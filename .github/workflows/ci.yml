@@ -15,7 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install pytest (target-runtime tool for the v0.5 axis tests)
+        run: pip install pytest
       - name: Run full unittest suite
         run: python -m unittest discover -s tests -v
       - name: Self-dogfood (own suite x3 through the stability classifier)
         run: python scripts/self_dogfood.py 3
+      - name: Pytest-axis dogfood (own suite + seeded fixture hunted at K=3)
+        run: python scripts/pytest_hunt_dogfood.py --k 3

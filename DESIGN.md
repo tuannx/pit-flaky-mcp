@@ -50,6 +50,14 @@ trivial/generated code (→ caller-side scoping, reported as-is).
   feeds the outcomes to `flaky_predict`, returns the single-pair verdict.
   This is Shi et al.'s strategic re-running, exposed per-mutant.
 
+### `pytest_flaky_hunt` ✅ implemented in v0.5 (the pytest axis: K-run flaky classification generalized from PIT reports to plain Python suites)
+- In: `{target, runs (K), timeout_seconds?, python?, command_template?, extra_args?}`
+- Runs the target K times in parallel via the v0.4 executor (isolated
+  per-run output dirs), parses each run's JUnit XML, and classifies every
+  test under rules T1–T9 (below). pytest is a target-runtime tool, not a
+  server dependency — `src/` stays stdlib-only, and any runner that
+  writes JUnit XML can be plugged in via `command_template`.
+
 ### `fork_scan` ✅ implemented in scaffold (data-driven)
 - In: `{forks: [{repo, language, build, test_paths}]}` (shape of FORK-AUDIT data)
 - Out: per fork `{eligible: bool, reason}` under the rule: JVM build file
@@ -89,6 +97,34 @@ Note what the model refuses to do: a `SURVIVED_CONFIRMED` mutant is *not* labell
 a bug (it may be an equivalent mutant or a genuinely weak test — human/test-review
 territory), and a `FLAKY_SUSPECT` is a *measurement* claim ("this pair is unstable
 across K runs"), never a root-cause claim. Root cause is the job of the other axes:
+
+## The pytest-axis model (v0.5)
+
+The same K-run idea applied to a plain Python suite: each run produces
+per-test outcomes `PASS | FAIL | ERROR | SKIPPED` (from its JUnit XML);
+a test absent from a run's report is `MISSING` for that run. Rules are
+evaluated **in order**, first match wins:
+
+| # | Condition | Label | Reason |
+|---|---|---|---|
+| T1 | fewer than 2 runs | `UNKNOWN` | `INSUFFICIENT_RUNS` |
+| T2 | any run timed out | `UNKNOWN` | `RUN_TIMEOUT` |
+| T3 | `MISSING` in any run | `UNKNOWN` | `MISSING_OUTCOME` |
+| T4 | `PASS` in some runs and `FAIL`/`ERROR` in others | `FLAKY` | `OUTCOME_INSTABILITY` |
+| T5 | `FAIL`/`ERROR` in every run | `STABLE_FAIL` | `FAILED_EVERY_RUN` |
+| T6 | `PASS` in every run | `STABLE_PASS` | `PASSED_EVERY_RUN` |
+| T7 | never passed, failed/errored whenever it ran (rest skipped) | `STABLE_FAIL` | `FAILED_WHENEVER_IT_RAN` |
+| T8 | `SKIPPED` in every run | `UNKNOWN` | `NEVER_EXECUTED` |
+| T9 | passed whenever it ran, skipped in some runs | `UNKNOWN` | `PARTIALLY_SKIPPED` |
+
+Labels: `STABLE_PASS`, `STABLE_FAIL`, `FLAKY`, `UNKNOWN`. The hunt's
+pipeline verdict: any `STABLE_FAIL` → `block`; else any `FLAKY` or
+`UNKNOWN` → `warn`; else `pass`. As on the PIT axis, a timed-out run is
+never evidence: the whole run is discarded and T2 labels every test
+`UNKNOWN`. Note the honest limit of outcome-only classification: an
+order/state-dependent test whose outcome flips across runs is labelled
+`FLAKY` — the label is a measurement claim, not a root-cause claim;
+separating "flaky" from "order-dependent" is the order axis's job.
 
 ## Three-axis composition — one latent-test-bug finder
 
@@ -134,3 +170,11 @@ control tests really executed (40/40 green) but PIT's coverage minion dies
 in this VM (`MINION_DIED`, EOF on the parent↔minion channel, 3/3 attempts)
 — see `dogfood/quickperf-pit-attempt.md`. `pit_run` still marks
 `executed: false` for real runs until a real `mutations.xml` exists.
+v0.4: parallel layer (`run_parallel_jobs`: worker cap, per-job timeout,
+isolated output dirs, canonical-order merge, failure isolation) —
+70 tests total, measured 2.003× self-dogfood speedup at K=5 with
+byte-identical classification. v0.5: the pytest axis — `pytest_flaky_hunt`
+plus the JUnit parser and T1–T9 classifier above; 95 tests total;
+real-pytest dogfood at K=3 (repo suite: all 95 tests `STABLE_PASS`,
+sequential 75.713 s → parallel 17.464 s; seeded fixture: all four
+labels correct in both modes) — evidence `dogfood/pytest-hunt-k3.json`.

@@ -9,8 +9,9 @@ import unittest
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 FIXTURE = os.path.join(ROOT, "fixtures", "sample-pit-report.xml")
+FAKE_RUNNER = os.path.join(ROOT, "fixtures", "fake_junit_runner.py")
 EXPECTED_TOOLS = ["pit_run", "pit_report_parse", "flaky_predict",
-                  "mutant_stability_check", "fork_scan"]
+                  "mutant_stability_check", "pytest_flaky_hunt", "fork_scan"]
 
 
 def run_session(messages):
@@ -50,6 +51,11 @@ class TestMcpSmoke(unittest.TestCase):
                 "name": "pit_run", "arguments": {
                     "repo_path": "/repo", "build": "maven",
                     "target_classes": ["com.example.*"], "runs": 2}}},
+            {"jsonrpc": "2.0", "id": 10, "method": "tools/call", "params": {
+                "name": "pytest_flaky_hunt", "arguments": {
+                    "target": "ignored-target", "runs": 2,
+                    "command_template": [sys.executable, FAKE_RUNNER,
+                                         "{target}", "--xml", "{xml}"]}}},
             {"jsonrpc": "2.0", "id": 8, "method": "tools/call", "params": {
                 "name": "no_such_tool", "arguments": {}}},
             {"jsonrpc": "2.0", "id": 9, "method": "bogus/method"},
@@ -97,6 +103,14 @@ class TestMcpSmoke(unittest.TestCase):
         out = self.result_json(7)
         self.assertFalse(out["executed"])
         self.assertEqual(out["k"], 2)
+
+    def test_pytest_flaky_hunt_call(self):
+        out = self.result_json(10)
+        self.assertEqual(out["runner"], "custom")
+        by_id = {r["test_id"]: r["label"] for r in out["results"]}
+        self.assertEqual(by_id["mod.t::test_a"], "STABLE_PASS")
+        self.assertEqual(by_id["mod.t::test_b"], "STABLE_FAIL")
+        self.assertEqual(by_id["mod.t::test_d"], "UNKNOWN")
 
     def test_unknown_tool_is_error(self):
         r = self.resp[8]
