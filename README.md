@@ -24,7 +24,8 @@ pit-flaky-mcp (mutation axis).
 | `tests/test_v02.py` | v0.2 unit tests (pit_run, stability, ranking, hardening, e2e scenario) |
 | `tests/test_v03.py` | v0.3 hard tests (determinism hashes, edge cases) |
 | `tests/test_mcp_smoke.py` | v0.3 MCP stdio protocol smoke test |
-| `scripts/self_dogfood.py` | Runs the repo's own suite K times through the stability classifier |
+| `tests/test_v04.py` | v0.4 parallel-layer tests (determinism, failure isolation, worker cap) |
+| `scripts/self_dogfood.py` | Runs the repo's own suite K times through the stability classifier; `--parallel` / `--compare` modes in v0.4 |
 | `dogfood/` | Recorded dogfood evidence (self K=5 JSON, quickperf PIT attempt) |
 | `fixtures/sample-pit-report.xml` | Sample PIT XML report used by the parser tests |
 | `UPSTREAM-CONTRIBUTION-DRAFT.md` | **Unpublished draft** pitest feature proposal — do not post without Tony's approval |
@@ -119,6 +120,53 @@ this leg's verdict is `block` (VM sandbox interference with PIT's
 parent↔minion channel), tracked as a GitHub issue on this repo. The
 identical command on an unsandboxed machine is the recorded next step.
 
+## v0.4 (parallel layer, 2026-12-10)
+
+Every method in this ecosystem is K independent repeated runs, so
+sequential execution is pure wasted wall-clock — but parallelism must
+not break the determinism contract. v0.4 adds **parallel execution,
+deterministic reduction**:
+
+- **`core.run_parallel_jobs`** (stdlib `concurrent.futures` +
+  `subprocess`): runs N independent jobs concurrently under a worker
+  cap, with a per-job timeout and an isolated per-job output directory
+  (also the job's default cwd, holding its `stdout.log`/`stderr.log`).
+  Results are merged in a **fixed canonical order (sorted by job
+  key)**, never in completion order. A job that times out (`TIMEOUT`),
+  crashes (`FAILED`), or cannot start (`ERROR`) is recorded as failed
+  for that job only; the others complete normally.
+- **`core.collect_run_reports`**: reads each job's PIT report in
+  canonical order; a failed run contributes an empty report, so its
+  mutants enter the classifier as `NO_COVERAGE` for that run and the
+  existing R1–R9 rules label them (e.g. a stably killed mutant with a
+  lost run → `FLAKY_SUSPECT / COVERAGE_NONDETERMINISM` via R4). No
+  classifier semantics changed.
+- **`pit_run` plans** now carry a `parallel` strategy section:
+  recommended workers = min(K, cpu_count), isolation = per-run report
+  directories, merge = canonical order. Still a plan — `executed`
+  remains `false`.
+- **Parallel self-dogfood** (`scripts/self_dogfood.py --compare` /
+  `--parallel`): the K suite executions run as concurrent subprocess
+  jobs through the executor and feed the same `mutant_stability_check`.
+
+**Measured speedup (this VM, honest numbers):** K=5 executions of the
+full 70-test suite (350 executions), 5 jobs, 4 workers —
+sequential **27.735 s** → parallel **13.848 s**, speedup **2.003×**.
+Sequential and parallel classifications are **identical** (same
+SHA-256 `b676aad300c652d622adb1cd260494718a214e9ae97dc474b21b5d463fd1e28f`
+over the classification report; 0 unstable tests, min stability 1.0).
+Full evidence: `dogfood/parallel-dogfood-k5.json`.
+
+**Tests — 70 total, all passing** (`tests/test_v04.py` added):
+parallel-vs-sequential executor output identical after stripping
+measured fields; reports collected from parallel jobs reproduce the
+pinned v0.3 pipeline SHA-256 (`1dde4ce3…`) exactly; failure isolation
+(crash + hang among good jobs — good jobs still classified, failed runs
+labelled by the existing rules); worker cap respected and parallelism
+real (peak concurrency measured from job timestamps == cap of 2);
+output hash constant across 5 repeated parallel runs whose jobs sleep
+random durations (completion order varies, output does not).
+
 ## Overall verdict
 
 `warn` — v0.3 raises every leg that can be proven in this environment to
@@ -129,4 +177,7 @@ own coverage minion cannot communicate with its parent inside this VM
 (3/3 attempts, `MINION_DIED`), so a real `mutations.xml` through
 `pit_report_parse` + the K-run flow is still outstanding. `pit_run`
 continues to mark `executed: false` — that changes only when a real PIT
-report exists.
+report exists. v0.4's parallel layer is `pass` on its own evidence
+(70/70 tests; measured 2.003× dogfood speedup with byte-identical
+classification), and does not change this verdict: the outstanding gap
+is still real PIT execution, not parallelism.

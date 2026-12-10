@@ -1,0 +1,2559 @@
+{
+  "classification_identical": true,
+  "failed_jobs": [],
+  "jobs": 5,
+  "k": 5,
+  "parallel": {
+    "classification_sha256": "b676aad300c652d622adb1cd260494718a214e9ae97dc474b21b5d463fd1e28f",
+    "report": {
+      "checks": [
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_absent_mutant_counts_no_coverage (test_v03.TestPairingEdges.test_absent_mutant_counts_no_coverage)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_across_processes_identical (test_v03.TestDeterminism.test_across_processes_identical)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_all_classes (test_v02.TestEndToEndScenario.test_all_classes)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_all_error_unclassified (test_v03.TestClassifierEdges.test_all_error_unclassified)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_all_timeout (test_v03.TestClassifierEdges.test_all_timeout)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_baseline_flaky_blocks (test_core.TestClassifier.test_baseline_flaky_blocks)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_cap_respected_and_parallelism_real (test_v04.TestWorkerCap.test_cap_respected_and_parallelism_real)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_counts (test_core.TestParser.test_counts)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_coverage_nondeterminism_is_flaky (test_core.TestClassifier.test_coverage_nondeterminism_is_flaky)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_crash_and_hang_do_not_block_good_jobs (test_v04.TestFailureIsolation.test_crash_and_hang_do_not_block_good_jobs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_deterministic_tiebreak (test_v02.TestStabilityCheck.test_deterministic_tiebreak)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_duplicate_in_one_report_last_wins (test_v03.TestPairingEdges.test_duplicate_in_one_report_last_wins)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_duplicate_keys_rejected (test_v04.TestExecutorEdges.test_duplicate_keys_rejected)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_duplicate_mutations_preserved (test_v03.TestParserEdges.test_duplicate_mutations_preserved)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_empty (test_v02.TestStabilityCheck.test_empty)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_empty_and_blank_raise (test_v03.TestParserEdges.test_empty_and_blank_raise)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_empty_jobs (test_v04.TestExecutorEdges.test_empty_jobs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_empty_report (test_v02.TestParserHardening.test_empty_report)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_executor_serial_and_parallel_agree (test_v04.TestParallelVsSequentialPipeline.test_executor_serial_and_parallel_agree)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fields (test_core.TestParser.test_fields)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_flaky_predict_call (test_mcp_smoke.TestMcpSmoke.test_flaky_predict_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fork_scan_call (test_mcp_smoke.TestMcpSmoke.test_fork_scan_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fork_scan_empty (test_v03.TestPlanAndScanEdges.test_fork_scan_empty)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fork_scan_missing_build (test_v03.TestPlanAndScanEdges.test_fork_scan_missing_build)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fork_scan_rank_tie_by_name (test_v03.TestPlanAndScanEdges.test_fork_scan_rank_tie_by_name)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_gradle_control_with_tests (test_v03.TestPlanAndScanEdges.test_gradle_control_with_tests)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_gradle_plan (test_v02.TestPitRunPlan.test_gradle_plan)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_initialize (test_mcp_smoke.TestMcpSmoke.test_initialize)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_insufficient_runs (test_core.TestClassifier.test_insufficient_runs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_invalid (test_v02.TestPitRunPlan.test_invalid)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_isolated_output_dirs (test_v04.TestExecutorEdges.test_isolated_output_dirs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_k1_score_one_but_unknown (test_v03.TestStabilityEdges.test_k1_score_one_but_unknown)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_killed_plus_error_unclassified (test_v03.TestClassifierEdges.test_killed_plus_error_unclassified)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_load_real_fork_audit (test_v02.TestForkScanV2.test_load_real_fork_audit)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_malformed_raises (test_core.TestParser.test_malformed_raises)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_maven_plan (test_v02.TestPitRunPlan.test_maven_plan)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_missing_control_runs_key (test_v03.TestClassifierEdges.test_missing_control_runs_key)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_missing_fields_default (test_v02.TestParserHardening.test_missing_fields_default)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_missing_status_and_detected_default (test_v03.TestParserEdges.test_missing_status_and_detected_default)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_never_covered (test_core.TestClassifier.test_never_covered)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_non_numeric_fields_become_none (test_v03.TestParserEdges.test_non_numeric_fields_become_none)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_pairs_from_reports (test_core.TestParser.test_pairs_from_reports)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_parallel_reports_match_pinned_v03_hash (test_v04.TestParallelVsSequentialPipeline.test_parallel_reports_match_pinned_v03_hash)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_pipeline_verdicts (test_core.TestClassifier.test_pipeline_verdicts)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_pit_report_parse_call (test_mcp_smoke.TestMcpSmoke.test_pit_report_parse_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_pit_run_call (test_mcp_smoke.TestMcpSmoke.test_pit_run_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_plan_has_parallel_strategy (test_v04.TestPlanParallelSection.test_plan_has_parallel_strategy)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_random_sleeps_constant_output_hash (test_v04.TestCompletionOrderDeterminism.test_random_sleeps_constant_output_hash)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_ranking (test_v02.TestForkScanV2.test_ranking)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_repeated_in_process_identical (test_v03.TestDeterminism.test_repeated_in_process_identical)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_scan (test_core.TestForkScan.test_scan)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_short_control_with_failure_blocks (test_v03.TestClassifierEdges.test_short_control_with_failure_blocks)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_single_mutation_root (test_v03.TestParserEdges.test_single_mutation_root)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_spawn_failure_isolated (test_v04.TestFailureIsolation.test_spawn_failure_isolated)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stability_call (test_mcp_smoke.TestMcpSmoke.test_stability_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stability_matches_scenario (test_v02.TestEndToEndScenario.test_stability_matches_scenario)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stable (test_v02.TestStabilityCheck.test_stable)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stable_kill (test_core.TestClassifier.test_stable_kill)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stable_survival (test_core.TestClassifier.test_stable_survival)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_status_instability_is_flaky (test_core.TestClassifier.test_status_instability_is_flaky)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_three_way_tie_priority (test_v03.TestStabilityEdges.test_three_way_tie_priority)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_timeout_never_a_kill (test_core.TestClassifier.test_timeout_never_a_kill)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_tool_names_match_design (test_mcp_smoke.TestMcpSmoke.test_tool_names_match_design)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_unknown_method_is_jsonrpc_error (test_mcp_smoke.TestMcpSmoke.test_unknown_method_is_jsonrpc_error)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_unknown_outcome_strings (test_v03.TestStabilityEdges.test_unknown_outcome_strings)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_unknown_tool_is_error (test_mcp_smoke.TestMcpSmoke.test_unknown_tool_is_error)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_unstable (test_v02.TestStabilityCheck.test_unstable)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_workers_scale_with_k (test_v04.TestPlanParallelSection.test_workers_scale_with_k)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_wrong_root_rejected (test_v02.TestParserHardening.test_wrong_root_rejected)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_zero_runs (test_v03.TestClassifierEdges.test_zero_runs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        }
+      ],
+      "k": 5,
+      "min_stability_score": 1.0,
+      "tests_not_passing_every_run": [],
+      "tests_per_run": 70,
+      "total_executions": 350,
+      "unstable_tests": [],
+      "verdict": "pass"
+    },
+    "wall_clock_seconds": 13.848
+  },
+  "sequential": {
+    "classification_sha256": "b676aad300c652d622adb1cd260494718a214e9ae97dc474b21b5d463fd1e28f",
+    "report": {
+      "checks": [
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_absent_mutant_counts_no_coverage (test_v03.TestPairingEdges.test_absent_mutant_counts_no_coverage)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_across_processes_identical (test_v03.TestDeterminism.test_across_processes_identical)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_all_classes (test_v02.TestEndToEndScenario.test_all_classes)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_all_error_unclassified (test_v03.TestClassifierEdges.test_all_error_unclassified)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_all_timeout (test_v03.TestClassifierEdges.test_all_timeout)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_baseline_flaky_blocks (test_core.TestClassifier.test_baseline_flaky_blocks)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_cap_respected_and_parallelism_real (test_v04.TestWorkerCap.test_cap_respected_and_parallelism_real)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_counts (test_core.TestParser.test_counts)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_coverage_nondeterminism_is_flaky (test_core.TestClassifier.test_coverage_nondeterminism_is_flaky)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_crash_and_hang_do_not_block_good_jobs (test_v04.TestFailureIsolation.test_crash_and_hang_do_not_block_good_jobs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_deterministic_tiebreak (test_v02.TestStabilityCheck.test_deterministic_tiebreak)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_duplicate_in_one_report_last_wins (test_v03.TestPairingEdges.test_duplicate_in_one_report_last_wins)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_duplicate_keys_rejected (test_v04.TestExecutorEdges.test_duplicate_keys_rejected)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_duplicate_mutations_preserved (test_v03.TestParserEdges.test_duplicate_mutations_preserved)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_empty (test_v02.TestStabilityCheck.test_empty)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_empty_and_blank_raise (test_v03.TestParserEdges.test_empty_and_blank_raise)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_empty_jobs (test_v04.TestExecutorEdges.test_empty_jobs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_empty_report (test_v02.TestParserHardening.test_empty_report)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_executor_serial_and_parallel_agree (test_v04.TestParallelVsSequentialPipeline.test_executor_serial_and_parallel_agree)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fields (test_core.TestParser.test_fields)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_flaky_predict_call (test_mcp_smoke.TestMcpSmoke.test_flaky_predict_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fork_scan_call (test_mcp_smoke.TestMcpSmoke.test_fork_scan_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fork_scan_empty (test_v03.TestPlanAndScanEdges.test_fork_scan_empty)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fork_scan_missing_build (test_v03.TestPlanAndScanEdges.test_fork_scan_missing_build)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_fork_scan_rank_tie_by_name (test_v03.TestPlanAndScanEdges.test_fork_scan_rank_tie_by_name)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_gradle_control_with_tests (test_v03.TestPlanAndScanEdges.test_gradle_control_with_tests)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_gradle_plan (test_v02.TestPitRunPlan.test_gradle_plan)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_initialize (test_mcp_smoke.TestMcpSmoke.test_initialize)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_insufficient_runs (test_core.TestClassifier.test_insufficient_runs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_invalid (test_v02.TestPitRunPlan.test_invalid)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_isolated_output_dirs (test_v04.TestExecutorEdges.test_isolated_output_dirs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_k1_score_one_but_unknown (test_v03.TestStabilityEdges.test_k1_score_one_but_unknown)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_killed_plus_error_unclassified (test_v03.TestClassifierEdges.test_killed_plus_error_unclassified)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_load_real_fork_audit (test_v02.TestForkScanV2.test_load_real_fork_audit)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_malformed_raises (test_core.TestParser.test_malformed_raises)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_maven_plan (test_v02.TestPitRunPlan.test_maven_plan)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_missing_control_runs_key (test_v03.TestClassifierEdges.test_missing_control_runs_key)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_missing_fields_default (test_v02.TestParserHardening.test_missing_fields_default)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_missing_status_and_detected_default (test_v03.TestParserEdges.test_missing_status_and_detected_default)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_never_covered (test_core.TestClassifier.test_never_covered)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_non_numeric_fields_become_none (test_v03.TestParserEdges.test_non_numeric_fields_become_none)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_pairs_from_reports (test_core.TestParser.test_pairs_from_reports)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_parallel_reports_match_pinned_v03_hash (test_v04.TestParallelVsSequentialPipeline.test_parallel_reports_match_pinned_v03_hash)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_pipeline_verdicts (test_core.TestClassifier.test_pipeline_verdicts)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_pit_report_parse_call (test_mcp_smoke.TestMcpSmoke.test_pit_report_parse_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_pit_run_call (test_mcp_smoke.TestMcpSmoke.test_pit_run_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_plan_has_parallel_strategy (test_v04.TestPlanParallelSection.test_plan_has_parallel_strategy)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_random_sleeps_constant_output_hash (test_v04.TestCompletionOrderDeterminism.test_random_sleeps_constant_output_hash)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_ranking (test_v02.TestForkScanV2.test_ranking)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_repeated_in_process_identical (test_v03.TestDeterminism.test_repeated_in_process_identical)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_scan (test_core.TestForkScan.test_scan)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_short_control_with_failure_blocks (test_v03.TestClassifierEdges.test_short_control_with_failure_blocks)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_single_mutation_root (test_v03.TestParserEdges.test_single_mutation_root)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_spawn_failure_isolated (test_v04.TestFailureIsolation.test_spawn_failure_isolated)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stability_call (test_mcp_smoke.TestMcpSmoke.test_stability_call)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stability_matches_scenario (test_v02.TestEndToEndScenario.test_stability_matches_scenario)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stable (test_v02.TestStabilityCheck.test_stable)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stable_kill (test_core.TestClassifier.test_stable_kill)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_stable_survival (test_core.TestClassifier.test_stable_survival)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_status_instability_is_flaky (test_core.TestClassifier.test_status_instability_is_flaky)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_three_way_tie_priority (test_v03.TestStabilityEdges.test_three_way_tie_priority)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_timeout_never_a_kill (test_core.TestClassifier.test_timeout_never_a_kill)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_tool_names_match_design (test_mcp_smoke.TestMcpSmoke.test_tool_names_match_design)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_unknown_method_is_jsonrpc_error (test_mcp_smoke.TestMcpSmoke.test_unknown_method_is_jsonrpc_error)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_unknown_outcome_strings (test_v03.TestStabilityEdges.test_unknown_outcome_strings)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_unknown_tool_is_error (test_mcp_smoke.TestMcpSmoke.test_unknown_tool_is_error)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_unstable (test_v02.TestStabilityCheck.test_unstable)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_workers_scale_with_k (test_v04.TestPlanParallelSection.test_workers_scale_with_k)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_wrong_root_rejected (test_v02.TestParserHardening.test_wrong_root_rejected)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        },
+        {
+          "evidence": {
+            "control_fails": 0,
+            "control_runs": 0,
+            "errors": 0,
+            "k": 5,
+            "kills": 0,
+            "no_coverage": 0,
+            "survives": 5,
+            "timeouts": 0
+          },
+          "k": 5,
+          "label": "SURVIVED_CONFIRMED",
+          "modal_outcome": "SURVIVED",
+          "mutant_id": "test_zero_runs (test_v03.TestClassifierEdges.test_zero_runs)",
+          "reason": "STABLE_SURVIVAL",
+          "stability_score": 1.0
+        }
+      ],
+      "k": 5,
+      "min_stability_score": 1.0,
+      "tests_not_passing_every_run": [],
+      "tests_per_run": 70,
+      "total_executions": 350,
+      "unstable_tests": [],
+      "verdict": "pass"
+    },
+    "wall_clock_seconds": 27.735
+  },
+  "speedup": 2.003,
+  "verdict": "pass",
+  "workers": 4
+}

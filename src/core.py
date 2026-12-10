@@ -5,7 +5,17 @@ Implements the model in DESIGN.md:
 - classify_pair(pair) / flaky_predict(pairs) -> repeated-run classifier
 - fork_scan(forks) -> PIT-eligibility scan (data shape of FORK-AUDIT.md)
 No I/O, no randomness, no LLM: same input -> same output.
+(The parallel executor at the bottom is the one I/O section: it runs
+independent subprocess jobs concurrently, but merges their results in a
+fixed canonical order, so its output is a deterministic function of the
+jobs' outcomes — never of their completion order.)
 """
+import concurrent.futures
+import os
+import re
+import subprocess
+import tempfile
+import time
 import xml.etree.ElementTree as ET
 from collections import Counter
 
@@ -221,6 +231,24 @@ def pit_run_plan(repo_path, build, target_classes, target_tests=None, runs=3,
         "build": build,
         "k": runs,
         "timeout_seconds": timeout_seconds,
+        "parallel": {
+            "strategy": "parallel execution, deterministic reduction: the K "
+                        "runs are independent, so they may execute "
+                        "concurrently, but their reports are merged in "
+                        "canonical order (sorted by run index), never in "
+                        "completion order",
+            "recommended_workers": min(runs, os.cpu_count() or 1),
+            "isolation": "per-run report directories: each run writes its "
+                         "own output dir, so concurrent runs never share "
+                         "a report file",
+            "merge": "canonical order (run-01..run-K), independent of "
+                     "which run finishes first",
+            "failure_isolation": "a run that times out or crashes is "
+                                 "recorded as failed for that run only; "
+                                 "the other runs complete and classify "
+                                 "normally (a missing report enters the "
+                                 "classifier as NO_COVERAGE for that run)",
+        },
         "control_command": control_cmd,
         "pit_command": pit_cmd,
         "sequence": (["control"] + ["pit"] * runs),
@@ -315,3 +343,117 @@ def load_fork_audit(path):
                                   "build": cells[3],
                                   "test_paths": int(n) if n else 0})
     return forks
+
+
+# ---------------- Parallel job executor (v0.4) ----------------
+# Every method in this ecosystem is K independent repeated runs (K PIT
+# runs, K dogfood executions, K reports to classify). Sequential execution
+# of independent jobs is pure wasted wall-clock, but parallelism must not
+# break the determinism contract: jobs run concurrently, results are
+# merged in a FIXED canonical order (sorted by job key), never in
+# completion order. A job that times out or crashes is recorded as failed
+# for that job only; the others complete normally.
+
+JOB_OK = "OK"
+JOB_FAILED = "FAILED"    # process exited non-zero
+JOB_TIMEOUT = "TIMEOUT"  # exceeded its per-job timeout and was killed
+JOB_ERROR = "ERROR"      # could not even be started
+
+
+def _job_dir_name(key):
+    """Filesystem-safe directory name for a job key (deterministic)."""
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", str(key)) or "_"
+
+
+def run_parallel_jobs(jobs, max_workers=None, work_root=None):
+    """Run independent subprocess jobs concurrently with deterministic merge.
+
+    jobs: [{"key": str (unique), "command": [argv, ...],
+            "timeout_seconds": float|None (optional, per job),
+            "cwd": str (optional; default is the job's own output dir)}]
+    Each job gets an isolated output directory work_root/<key>/, which is
+    also its default working directory, so relative outputs (e.g. a PIT
+    report tree) can never collide between concurrent jobs. The job's
+    stdout/stderr are recorded as stdout.log / stderr.log in that dir.
+
+    Returns {"results": [...sorted by key...], "workers": w, "total": n,
+    "succeeded": n_ok, "failed": n_not_ok}. Each result:
+    {"key", "status": OK|FAILED|TIMEOUT|ERROR, "returncode" (None for
+    TIMEOUT/ERROR), "output_dir", "duration_seconds", "command"}.
+    Result order and content are a function of the jobs and their
+    outcomes only — never of completion order (duration_seconds is the
+    one measured, non-semantic field).
+    """
+    jobs = [dict(j) for j in jobs]
+    keys = [j["key"] for j in jobs]
+    if len(set(keys)) != len(keys):
+        raise ValueError("job keys must be unique")
+    if not jobs:
+        return {"results": [], "workers": 0, "total": 0,
+                "succeeded": 0, "failed": 0}
+    if work_root is None:
+        work_root = tempfile.mkdtemp(prefix="pit-flaky-jobs-")
+    workers = max_workers or min(len(jobs), os.cpu_count() or 1)
+    workers = max(1, min(workers, len(jobs)))
+
+    def run_one(job):
+        out_dir = os.path.join(work_root, _job_dir_name(job["key"]))
+        os.makedirs(out_dir, exist_ok=True)
+        cmd = [str(a) for a in job["command"]]
+        timeout = job.get("timeout_seconds")
+        start = time.monotonic()
+        status, returncode = JOB_ERROR, None
+        out_bytes, err_bytes = b"", b""
+        try:
+            proc = subprocess.Popen(cmd, cwd=job.get("cwd", out_dir),
+                                    stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE)
+            try:
+                out_bytes, err_bytes = proc.communicate(timeout=timeout)
+                returncode = proc.returncode
+                status = JOB_OK if returncode == 0 else JOB_FAILED
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                out_bytes, err_bytes = proc.communicate()
+                status, returncode = JOB_TIMEOUT, None
+        except Exception as e:  # spawn failure: this job only
+            err_bytes = f"{type(e).__name__}: {e}".encode()
+        with open(os.path.join(out_dir, "stdout.log"), "wb") as fh:
+            fh.write(out_bytes)
+        with open(os.path.join(out_dir, "stderr.log"), "wb") as fh:
+            fh.write(err_bytes)
+        return {"key": job["key"], "status": status,
+                "returncode": returncode, "output_dir": out_dir,
+                "duration_seconds": round(time.monotonic() - start, 3),
+                "command": cmd}
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(run_one, jobs))
+    results.sort(key=lambda r: r["key"])  # canonical merge order
+    succeeded = sum(1 for r in results if r["status"] == JOB_OK)
+    return {"results": results, "workers": workers, "total": len(results),
+            "succeeded": succeeded, "failed": len(results) - succeeded}
+
+
+def collect_run_reports(exec_result, report_name="mutations.xml"):
+    """Collect K PIT reports from an executor result, in canonical order.
+
+    For each job (already sorted by key in exec_result): if the job
+    succeeded and its output dir holds report_name (a path relative to
+    the job's output dir, e.g. "target/pit-reports/mutations.xml"), the
+    report is parsed; otherwise an empty report stands in for that run,
+    so pair_outcomes_from_reports records the run's mutants as
+    NO_COVERAGE and the existing R1-R9 rules label them — a failed run
+    is never silently dropped and never relabelled here.
+    Returns {"reports": [...], "job_statuses": [{"key", "status"}]}.
+    """
+    reports, statuses = [], []
+    for r in exec_result["results"]:
+        path = os.path.join(r["output_dir"], report_name)
+        if r["status"] == JOB_OK and os.path.exists(path):
+            with open(path) as fh:
+                reports.append(parse_pit_report(fh.read()))
+        else:
+            reports.append({"mutations": [], "counts_by_status": {}})
+        statuses.append({"key": r["key"], "status": r["status"]})
+    return {"reports": reports, "job_statuses": statuses}
