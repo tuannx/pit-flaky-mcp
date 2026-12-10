@@ -198,9 +198,9 @@ def pit_run_plan(repo_path, build, target_classes, target_tests=None, runs=3,
     """Build the full deterministic run plan for pit_run: one control plan
     (no mutation, plain test run) per repetition plus K identical PIT runs.
 
-    Returns a plan dict. `executed` is always False here — this scaffold has
-    no JVM/Maven in its environment, so no run is claimed. Executing the plan
-    is a shell step the caller performs and records separately.
+    Returns a plan dict. `executed` is always False here — the builder is a
+    pure function and claims no run. Executing the plan is a shell step the
+    caller performs and records separately (see dogfood/).
     """
     if runs < 2:
         raise ValueError("runs (K) must be >= 2 for any deterministic verdict")
@@ -229,8 +229,9 @@ def pit_run_plan(repo_path, build, target_classes, target_tests=None, runs=3,
             if build == "gradle" else
             ["JDK + Maven on PATH; pitest-maven plugin resolves from Maven Central"]),
         "executed": False,
-        "execution_note": "plan only — not executed in this environment (no JVM/Maven); "
-                          "no run is claimed",
+        "execution_note": "plan only — this builder never executes anything; "
+                          "execution is a separate step the caller performs and "
+                          "records (see dogfood/ for recorded attempts)",
     }
 
 

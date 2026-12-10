@@ -22,6 +22,10 @@ pit-flaky-mcp (mutation axis).
 | `src/server.py` | MCP stdio server (JSON-RPC) exposing the tools |
 | `tests/test_core.py` | v0.1 unit tests (parser, classifier, fork_scan) |
 | `tests/test_v02.py` | v0.2 unit tests (pit_run, stability, ranking, hardening, e2e scenario) |
+| `tests/test_v03.py` | v0.3 hard tests (determinism hashes, edge cases) |
+| `tests/test_mcp_smoke.py` | v0.3 MCP stdio protocol smoke test |
+| `scripts/self_dogfood.py` | Runs the repo's own suite K times through the stability classifier |
+| `dogfood/` | Recorded dogfood evidence (self K=5 JSON, quickperf PIT attempt) |
 | `fixtures/sample-pit-report.xml` | Sample PIT XML report used by the parser tests |
 | `UPSTREAM-CONTRIBUTION-DRAFT.md` | **Unpublished draft** pitest feature proposal — do not post without Tony's approval |
 
@@ -66,11 +70,63 @@ R2 — not relabelled), and unknown via timeout. All labels asserted correct.
 Tests: `python3 -m unittest discover -s tests` — **28 tests total (14 v0.1 +
 14 v0.2), all passing.**
 
+## v0.3 (hard tests + self-dogfood, 2026-12-10)
+
+**Test kĩ — 59 tests, all passing** (`tests/test_v03.py`,
+`tests/test_mcp_smoke.py` added; command: `python3 -m unittest discover -s tests`):
+
+- **Determinism, hash-pinned:** the full pipeline (parse fixture → pair →
+  classify → stability → fork_scan over the real FORK-AUDIT → run plan)
+  produces byte-identical canonical JSON across 10 in-process repetitions
+  and across 3 subprocesses with different hash seeds. Pinned SHA-256 of
+  the parse+classify+scan pipeline over the fixture:
+  `1dde4ce39b9e50e91a30b632390d7904e93853db68f9b7342e8fb802ccc71a73`.
+- **Edge cases:** empty/blank/non-XML input raises `ValueError`; single
+  `<mutation>` root parses; non-numeric `lineNumber`/`numberOfTestsRun`
+  degrade to `None`; duplicate mutations are preserved by the parser and
+  last-wins in report pairing; K=0/K=1 → `UNKNOWN / INSUFFICIENT_RUNS`;
+  all-`TIMED_OUT` → `UNKNOWN / TIMEOUT_UNCONFIRMED`; all-`ERROR` and
+  kill+error mixes → `UNKNOWN / UNCLASSIFIED_PATTERN` (R9); missing
+  `control_runs` is honestly recorded as 0 control runs; three-way
+  stability tie resolves by the fixed priority order (score 0.3333).
+- **MCP protocol smoke:** the real server is spawned over stdio;
+  `initialize`, `tools/list`, and one call per tool are exercised.
+  Tool names match DESIGN.md exactly (`pit_run`, `pit_report_parse`,
+  `flaky_predict`, `mutant_stability_check`, `fork_scan`); unknown tool →
+  `isError`, unknown method → JSON-RPC `-32601`.
+- **CI:** `.github/workflows/ci.yml` runs the full suite plus a K=3
+  self-dogfood on Python 3.10 and 3.12.
+
+**Self-dogfood (the tool on itself)** — `scripts/self_dogfood.py 5`:
+the repo's own 59-test suite was run **K=5 times (295 executions)** and
+every test's outcomes were fed through `mutant_stability_check`.
+Result (`dogfood/self-dogfood-k5.json`): **0 unstable tests, 0 tests
+failing any run, minimum stability score 1.0 → verdict `pass`.**
+
+**Real PIT pilot on tuannx/quickperf** — full evidence in
+`dogfood/quickperf-pit-attempt.md`. A JDK 17 + Maven 3.9.9 toolchain was
+assembled (artifacts curl-seeded into `~/.m2` because Java TLS to Maven
+Central is blocked by this VM's egress middlebox; Maven run offline).
+The control leg is real and green: quickperf `core`, `org.quickperf.time`
+tests — **40 tests run, 0 failures, BUILD SUCCESS**. PIT 1.17.4 itself
+was then attempted 3 times (package scope / single class / verbose):
+every attempt completes PIT's pre-scan (mutation units created,
+classpath resolved) and then dies at the coverage step —
+`Coverage generation minion exited abnormally! (MINION_DIED)`, minion
+side `EOFException` at `CoverageMinion.main` reading the parent channel.
+No `mutations.xml` was produced, so **no PIT execution is claimed**:
+this leg's verdict is `block` (VM sandbox interference with PIT's
+parent↔minion channel), tracked as a GitHub issue on this repo. The
+identical command on an unsandboxed machine is the recorded next step.
+
 ## Overall verdict
 
-`warn` — the deterministic core (parser, classifier, stability, fork scan,
-run-plan builder) is implemented and fully green on tests, and the fork audit
-is live-API evidence. The one unproven link is *executing* PIT itself: no JVM
-exists in this environment, so `pit_run` stops at an honest, executable plan.
-First real run should be the pilot target from the audit: **tuannx/quickperf**
-(small, Maven-native, known thread-safety bugs) on a machine with a JDK.
+`warn` — v0.3 raises every leg that can be proven in this environment to
+`pass` (59/59 tests incl. determinism hashes and MCP protocol smoke;
+self-dogfood K=5 clean; quickperf control run really executed, 40/40
+green), and isolates the single remaining gap with hard evidence: PIT's
+own coverage minion cannot communicate with its parent inside this VM
+(3/3 attempts, `MINION_DIED`), so a real `mutations.xml` through
+`pit_report_parse` + the K-run flow is still outstanding. `pit_run`
+continues to mark `executed: false` — that changes only when a real PIT
+report exists.

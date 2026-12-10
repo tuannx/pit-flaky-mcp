@@ -126,3 +126,11 @@ functions (`pit_run` as a run-plan builder with `executed: false` honestly
 marked — actually executing pitest needs a JVM/Maven environment, which this
 VM does not have), parser hardened, `fork_scan` ranking + FORK-AUDIT loading,
 end-to-end synthetic scenario test — 28 tests total, all passing.
+v0.3: hard tests (determinism hash-pinned incl. across processes, edge
+cases, MCP stdio protocol smoke) — 59 tests total, all passing; CI workflow;
+self-dogfood K=5 clean (295 executions, 0 unstable). A JDK/Maven toolchain
+was assembled and a real PIT 1.17.4 run on tuannx/quickperf was attempted:
+control tests really executed (40/40 green) but PIT's coverage minion dies
+in this VM (`MINION_DIED`, EOF on the parent↔minion channel, 3/3 attempts)
+— see `dogfood/quickperf-pit-attempt.md`. `pit_run` still marks
+`executed: false` for real runs until a real `mutations.xml` exists.

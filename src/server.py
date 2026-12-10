@@ -103,7 +103,7 @@ def handle(msg):
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": "2024-11-05",
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "pit-flaky-mcp", "version": "0.2.0"}}}
+            "serverInfo": {"name": "pit-flaky-mcp", "version": "0.3.0"}}}
     if method == "notifications/initialized":
         return None
     if method == "tools/list":
