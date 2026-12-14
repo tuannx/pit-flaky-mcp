@@ -199,6 +199,22 @@ class TestHuntWithFakeRunner(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.pytest_flaky_hunt("x", k=1, command_template=FAKE_TEMPLATE)
 
+    def test_zero_tests_with_failed_or_timed_out_runs_never_passes(self):
+        out_timeout = core.classify_test_runs([{}, {}], ["TIMEOUT", "TIMEOUT"])
+        self.assertEqual(out_timeout["pipeline_verdict"], "warn")
+        out_error = core.classify_test_runs([{}, {}], ["ERROR", "ERROR"])
+        self.assertEqual(out_error["pipeline_verdict"], "warn")
+        out_one = core.classify_test_runs([{}], ["OK"])
+        self.assertEqual(out_one["pipeline_verdict"], "warn")
+
+    def test_parallel_jobs_rejects_sanitized_dir_collision(self):
+        jobs = [
+            {"key": "run/1", "command": [sys.executable, "-c", "pass"]},
+            {"key": "run:1", "command": [sys.executable, "-c", "pass"]},
+        ]
+        with self.assertRaises(ValueError):
+            core.run_parallel_jobs(jobs)
+
 
 def _pytest_available():
     try:

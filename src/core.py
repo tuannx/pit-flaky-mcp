@@ -389,6 +389,9 @@ def run_parallel_jobs(jobs, max_workers=None, work_root=None):
     keys = [j["key"] for j in jobs]
     if len(set(keys)) != len(keys):
         raise ValueError("job keys must be unique")
+    dir_names = [_job_dir_name(k) for k in keys]
+    if len(set(dir_names)) != len(dir_names):
+        raise ValueError("sanitized job output directory names must be unique")
     if not jobs:
         return {"results": [], "workers": 0, "total": 0,
                 "succeeded": 0, "failed": 0}
@@ -596,6 +599,8 @@ def classify_test_runs(per_run_outcomes, run_statuses=None):
     if counts.get(STABLE_FAIL, 0) > 0:
         pipeline = "block"
     elif counts.get(FLAKY, 0) > 0 or counts.get(UNKNOWN, 0) > 0:
+        pipeline = "warn"
+    elif not results and (any(s != RUN_OK for s in run_statuses) or len(per_run_outcomes) < 2):
         pipeline = "warn"
     else:
         pipeline = "pass"

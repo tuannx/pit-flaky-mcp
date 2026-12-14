@@ -74,6 +74,7 @@ TOOLS = [
                 "target": {"type": "string", "description": "Test target path or node id passed to pytest"},
                 "runs": {"type": "integer", "description": "K repetitions (>= 2)"},
                 "timeout_seconds": {"type": "integer"},
+                "max_workers": {"type": "integer", "description": "Optional upper bound on concurrent run workers"},
                 "python": {"type": "string", "description": "Interpreter with pytest installed (default: the server's own interpreter)"},
                 "command_template": {"type": "array", "items": {"type": "string"}, "description": "Advanced: argv template with {target} and {xml} placeholders replacing the pytest command; any runner writing JUnit XML to {xml} in its cwd works"},
                 "extra_args": {"type": "array", "items": {"type": "string"}},
@@ -113,6 +114,7 @@ def call_tool(name, args):
             args["target"], k=args.get("runs", 3),
             python=args.get("python"),
             timeout_seconds=args.get("timeout_seconds", 600),
+            max_workers=args.get("max_workers"),
             command_template=args.get("command_template"),
             extra_args=args.get("extra_args"))
     if name == "fork_scan":
