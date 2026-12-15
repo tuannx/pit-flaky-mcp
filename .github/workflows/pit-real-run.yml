@@ -45,43 +45,47 @@ jobs:
           fi
           ls -la quickperf/.mvn/ || true
 
+      # NOTE: run from the quickperf repo ROOT with -pl core. Building from
+      # inside core/ fails on GitHub runners: the parent pom's
+      # license-maven-plugin resolves update-licence-header.txt relative to
+      # the root (run 49495063360, BUILD FAILURE in the control leg).
       - name: Control run (expect 40/40 green)
-        working-directory: quickperf/core
+        working-directory: quickperf
         run: |
           set -o pipefail
-          mvn -B test -Dtest='FormatExecutionTimeTest,FormatExecutionTimeAndAppendNsTest,ExecutionTimeComparisonTest,MaxExecutionTimeVerifierTest' 2>&1 | tee "$GITHUB_WORKSPACE/pit-output-control.log"
+          mvn -B -pl core test -Dtest='FormatExecutionTimeTest,FormatExecutionTimeAndAppendNsTest,ExecutionTimeComparisonTest,MaxExecutionTimeVerifierTest' 2>&1 | tee "$GITHUB_WORKSPACE/pit-output-control.log"
         env:
           MAVEN_OPTS: "-Xmx1024m"
 
       - name: PIT run 1 of 2 (K=2)
-        working-directory: quickperf/core
+        working-directory: quickperf
         run: |
           set -o pipefail
           mkdir -p "$GITHUB_WORKSPACE/pit-output/run1"
-          mvn -B test-compile org.pitest:pitest-maven:1.17.4:mutationCoverage \
+          mvn -B -pl core test-compile org.pitest:pitest-maven:1.17.4:mutationCoverage \
             -DtargetClasses='${{ inputs.target_classes }}' \
             -DtargetTests='${{ inputs.target_tests }}' \
             -DoutputFormats=XML \
             -DtimestampedReports=false \
             -Dthreads=1 2>&1 | tee "$GITHUB_WORKSPACE/pit-output/run1/pit.log"
-          cp target/pit-reports/mutations.xml "$GITHUB_WORKSPACE/pit-output/run1/mutations.xml"
+          cp core/target/pit-reports/mutations.xml "$GITHUB_WORKSPACE/pit-output/run1/mutations.xml"
           ls -l "$GITHUB_WORKSPACE/pit-output/run1/"
         env:
           MAVEN_OPTS: "-Xmx1024m"
 
       - name: PIT run 2 of 2 (K=2)
-        working-directory: quickperf/core
+        working-directory: quickperf
         run: |
           set -o pipefail
-          rm -rf target/pit-reports
+          rm -rf core/target/pit-reports
           mkdir -p "$GITHUB_WORKSPACE/pit-output/run2"
-          mvn -B test-compile org.pitest:pitest-maven:1.17.4:mutationCoverage \
+          mvn -B -pl core test-compile org.pitest:pitest-maven:1.17.4:mutationCoverage \
             -DtargetClasses='${{ inputs.target_classes }}' \
             -DtargetTests='${{ inputs.target_tests }}' \
             -DoutputFormats=XML \
             -DtimestampedReports=false \
             -Dthreads=1 2>&1 | tee "$GITHUB_WORKSPACE/pit-output/run2/pit.log"
-          cp target/pit-reports/mutations.xml "$GITHUB_WORKSPACE/pit-output/run2/mutations.xml"
+          cp core/target/pit-reports/mutations.xml "$GITHUB_WORKSPACE/pit-output/run2/mutations.xml"
           ls -l "$GITHUB_WORKSPACE/pit-output/run2/"
         env:
           MAVEN_OPTS: "-Xmx1024m"
