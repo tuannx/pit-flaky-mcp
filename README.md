@@ -30,7 +30,7 @@ pit-flaky-mcp (mutation axis).
 | `scripts/pytest_hunt_dogfood.py` | v0.5 dogfood: hunts the repo's own suite and the seeded fixture at K, seq vs parallel |
 | `fixtures/flaky/` | Seeded fixture suite: one stable pass, one stable fail, one counter-parity flaky, one state-dependent test |
 | `fixtures/fake_junit_runner.py` | Fake JUnit-producing runner so the hunt pipeline is testable without pytest |
-| `dogfood/` | Recorded dogfood evidence (self K=5 JSON, parallel K=5 JSON, pytest-hunt K=3 JSON, quickperf PIT attempt) |
+| `dogfood/` | Recorded dogfood evidence (self K=5 JSON, parallel K=5 JSON, pytest-hunt K=3 JSON, quickperf PIT attempt, **real PIT K=2 reports + classifier output in `dogfood/real-pit/`**) |
 | `fixtures/sample-pit-report.xml` | Sample PIT XML report used by the parser tests |
 | `UPSTREAM-CONTRIBUTION-DRAFT.md` | **Unpublished draft** pitest feature proposal — do not post without Tony's approval |
 
@@ -217,20 +217,46 @@ interpreter running the suite, and run in CI where it is): JUnit parser
 in one run, run timeout at both classifier and hunt level, pinned hunt
 hash, parallel ≡ sequential hunt output.
 
+## v0.6 (real PIT execution — issue #1 gate closed, 2026-12-15)
+
+The one outstanding gap is closed. A `workflow_dispatch` GitHub Actions
+workflow (`.github/workflows/pit-real-run.yml`, Temurin JDK 17, PIT
+**1.17.4** pinned) ran the identical quickperf pilot on an unsandboxed
+GitHub-hosted runner — full evidence in `dogfood/real-pit-quickperf.md`:
+
+- Control run real and green again: **40/40, BUILD SUCCESS**.
+- PIT completed **twice (K=2)**: each run generated **136 mutations,
+  98 killed (72%)**, BUILD SUCCESS — no `MINION_DIED` outside the
+  sandbox VM, confirming the 2026-12-10 block was the VM's
+  parent↔minion channel, not PIT or this code.
+- Both real `mutations.xml` reports are committed under
+  `dogfood/real-pit/` and were fed through this repo's own
+  `pit_report_parse` → `pair_outcomes_from_reports` → `flaky_predict`:
+  124 paired mutants → **90 `KILLED_CONFIRMED`, 6 `SURVIVED_CONFIRMED`,
+  28 `UNKNOWN` (NEVER_COVERED), 0 `FLAKY_SUSPECT`**;
+  `pipeline_verdict: pass` (full output:
+  `dogfood/real-pit/classifier-output.json`).
+- One runner-only lesson recorded: quickperf must be built from its
+  repo root (`-pl core`); building inside `core/` fails the parent
+  pom's license-header check before PIT ever starts.
+
+`pit_run` still returns `executed: false` — by design, it is a pure
+plan builder; the execution it plans is now recorded as real in
+`dogfood/`.
+
 ## Overall verdict
 
-`warn` — v0.3 raises every leg that can be proven in this environment to
-`pass` (59/59 tests incl. determinism hashes and MCP protocol smoke;
+`pass` — every leg now has real evidence. v0.3 raised the in-VM legs to
+`pass` (tests incl. determinism hashes and MCP protocol smoke;
 self-dogfood K=5 clean; quickperf control run really executed, 40/40
-green), and isolates the single remaining gap with hard evidence: PIT's
-own coverage minion cannot communicate with its parent inside this VM
-(3/3 attempts, `MINION_DIED`), so a real `mutations.xml` through
-`pit_report_parse` + the K-run flow is still outstanding. `pit_run`
-continues to mark `executed: false` — that changes only when a real PIT
-report exists. v0.4's parallel layer is `pass` on its own evidence
-(70/70 tests; measured 2.003× dogfood speedup with byte-identical
-classification), and does not change this verdict: the outstanding gap
-is still real PIT execution, not parallelism. v0.5's pytest axis is
-`pass` on its own evidence (95/95 tests; real-pytest dogfood hunts of
-both the repo suite and the seeded fixture at K=3, all labels correct,
-sequential ≡ parallel), and likewise does not change this verdict.
+green) and isolated the single gap with hard evidence: PIT's coverage
+minion could not communicate with its parent inside the sandbox VM
+(3/3 attempts, `MINION_DIED`). v0.4's parallel layer is `pass` on its
+own evidence (70/70 tests; measured 2.003× dogfood speedup with
+byte-identical classification). v0.5's pytest axis is `pass` on its own
+evidence (95/95 tests; real-pytest dogfood hunts at K=3, all labels
+correct, sequential ≡ parallel). v0.6 (above) closes the last gap —
+real PIT execution at K=2 with the real reports parsed and classified
+by this repo's own code — so the verdict moves from `warn` to `pass`.
+The historical `warn`-era record stays in
+`dogfood/quickperf-pit-attempt.md`.

@@ -1,0 +1,2011 @@
+{
+  "classifier_counts_by_label": {
+    "KILLED_CONFIRMED": 90,
+    "SURVIVED_CONFIRMED": 6,
+    "UNKNOWN": 28
+  },
+  "classifier_results": [
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#buildFormatWithSpaceGroupingSeparator:53 [org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#buildFormatWithSpaceGroupingSeparator:54 [org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#buildFormatWithSpaceGroupingSeparator:55 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#computeRoundedMicroSeconds:104 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#computeRoundedMicroSeconds:104 [org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#computeValueInNanoseconds:75 [org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#format:60 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#format:63 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#format:66 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#format:61 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#format:64 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#format:67 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#format:69 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatAndAppendNanoSeconds:38 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatAndAppendNanoSeconds:39 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatAndAppendNanoSeconds:46 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithMicroSecondsAndNanoSeconds:87 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithMicroSecondsAndNanoSeconds:88 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithMicroSecondsAndNanoSeconds:89 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithMillisecondsAndMicroSeconds:98 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithMillisecondsAndMicroSeconds:99 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithMillisecondsAndMicroSeconds:100 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:117 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:122 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:124 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:125 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:127 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:128 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:132 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:137 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:110 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:115 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:130 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:135 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:111 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:117 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#formatWithSecondsMinutesOrHours:140 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 0,
+        "survives": 2,
+        "timeouts": 0
+      },
+      "label": "SURVIVED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isMicroSecondOrder:83 [org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]",
+      "reason": "STABLE_SURVIVAL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isMicroSecondOrder:83 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isMicroSecondOrder:83 [org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isMilliSecondOrder:93 [org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isMilliSecondOrder:93 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isMilliSecondOrder:93 [org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 0,
+        "survives": 2,
+        "timeouts": 0
+      },
+      "label": "SURVIVED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isNanoSecondOrder:79 [org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]",
+      "reason": "STABLE_SURVIVAL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isNanoSecondOrder:79 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter#isNanoSecondOrder:79 [org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#buildTimeValueByUnit:60 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#buildTimeValueByUnit:62 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#buildTimeValueByUnit:64 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#buildTimeValueByUnit:66 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#buildTimeValueByUnit:70 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:110 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:113 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:116 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:119 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:111 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:114 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:117 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:120 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMaxUnitToDisplay:122 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:94 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:97 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:100 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:103 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:95 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:98 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:101 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:104 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findMinUnitToDisplay:106 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#findUnitsToDisplay:53 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#format:36 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:126 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:129 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:132 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:135 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:138 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:127 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:130 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:133 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:136 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:139 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#getUnitSymbol:141 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#toString:81 [org.pitest.mutationtest.engine.gregor.mutators.IncrementsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#toString:82 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#toString:83 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExpectMaxExecutionTimeAnnotationFormatter#toString:89 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#computeRoundedMilliseconds:172 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#computeRoundedMilliseconds:172 [org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#fromNanoSeconds:158 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#fromNanoSeconds:159 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#fromNanoSeconds:160 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#getRoundedMilliseconds:165 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#getRoundedMilliseconds:168 [org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#getRoundedSeconds:185 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#getRoundedSeconds:184 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#getRoundedSeconds:185 [org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#getRoundedSeconds:187 [org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#isLessThanOneHour:180 [org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#isLessThanOneHour:180 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#isLessThanOneHour:180 [org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#isLessThanOneMinute:176 [org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#isLessThanOneMinute:176 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeFormatter$SecondsMilliSeconds#isLessThanOneMinute:176 [org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 0,
+        "survives": 2,
+        "timeouts": 0
+      },
+      "label": "SURVIVED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.MaxExecutionTimeVerifier#buildMaxExpectedExecutionTimeFrom:56 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_SURVIVAL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 0,
+        "survives": 2,
+        "timeouts": 0
+      },
+      "label": "SURVIVED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.MaxExecutionTimeVerifier#buildMaxExpectedExecutionTimeFrom:57 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_SURVIVAL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 0,
+        "survives": 2,
+        "timeouts": 0
+      },
+      "label": "SURVIVED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.MaxExecutionTimeVerifier#buildMaxExpectedExecutionTimeFrom:58 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "STABLE_SURVIVAL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.MaxExecutionTimeVerifier#buildMaxExpectedExecutionTimeFrom:59 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.MaxExecutionTimeVerifier#verifyPerfIssue:36 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.MaxExecutionTimeVerifier#verifyPerfIssue:46 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.MaxExecutionTimeVerifier#verifyPerfIssue:49 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExecutionTimeRecorder#findRecord:57 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExecutionTimeRecorder#findRecord:61 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExecutionTimeRecorder#findRecord:63 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExecutionTimeRecorder#findWorkingFolderPathFrom:52 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExecutionTimeRecorder#stopRecording:38 [org.pitest.mutationtest.engine.gregor.mutators.MathMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExecutionTimeRecorder#stopRecording:40 [org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExecutionTimeRecorder#stopRecording:43 [org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTime#compareTo:54 [org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTime#getUnit:42 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 2,
+        "no_coverage": 0,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "KILLED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTime#getValue:47 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_KILL",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.ExecutionTime#toString:59 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.MeasureExecutionTimeReporter#verifyPerfIssue:29 [org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 2,
+        "survives": 0,
+        "timeouts": 0
+      },
+      "label": "UNKNOWN",
+      "mutant_id": "org.quickperf.time.MeasureExecutionTimeReporter#verifyPerfIssue:33 [org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator]",
+      "reason": "NEVER_COVERED",
+      "test": ""
+    },
+    {
+      "evidence": {
+        "control_fails": 0,
+        "control_runs": 0,
+        "errors": 0,
+        "k": 2,
+        "kills": 0,
+        "no_coverage": 0,
+        "survives": 2,
+        "timeouts": 0
+      },
+      "label": "SURVIVED_CONFIRMED",
+      "mutant_id": "org.quickperf.time.ExecutionTimeWarning#toString:25 [org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator]",
+      "reason": "STABLE_SURVIVAL",
+      "test": ""
+    }
+  ],
+  "paired_mutants": 124,
+  "per_run_counts_by_status": [
+    {
+      "KILLED": 98,
+      "NO_COVERAGE": 28,
+      "SURVIVED": 10
+    },
+    {
+      "KILLED": 98,
+      "NO_COVERAGE": 28,
+      "SURVIVED": 10
+    }
+  ],
+  "per_run_mutation_totals": [
+    136,
+    136
+  ],
+  "pipeline_verdict": "pass"
+}
