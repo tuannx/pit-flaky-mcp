@@ -1,0 +1,102 @@
+name: Real PIT run (quickperf pilot)
+
+# Issue #1 gate: a real PIT run on an unsandboxed machine (GitHub-hosted
+# runner), K=2, whose mutations.xml files are parsed by pit_report_parse
+# and classified by flaky_predict. Versions pinned: PIT 1.17.4, Temurin 17.
+on:
+  workflow_dispatch:
+    inputs:
+      target_classes:
+        description: "PIT targetClasses"
+        required: true
+        default: "org.quickperf.time.*"
+      target_tests:
+        description: "PIT targetTests"
+        required: true
+        default: "org.quickperf.time.*"
+
+jobs:
+  pit-real-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout pit-flaky-mcp
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Show toolchain (pinned)
+        run: |
+          java -version
+          mvn -version
+          echo "PIT version: 1.17.4 (org.pitest:pitest-maven)"
+
+      - name: Clone quickperf pilot target
+        run: git clone https://github.com/tuannx/quickperf.git quickperf
+
+      - name: Disable clone-local .mvn/extensions.xml (unresolvable SNAPSHOT extension)
+        run: |
+          if [ -f quickperf/.mvn/extensions.xml ]; then
+            mv quickperf/.mvn/extensions.xml quickperf/.mvn/extensions.xml.disabled
+          fi
+          ls -la quickperf/.mvn/ || true
+
+      - name: Control run (expect 40/40 green)
+        working-directory: quickperf/core
+        run: |
+          set -o pipefail
+          mvn -B test -Dtest='FormatExecutionTimeTest,FormatExecutionTimeAndAppendNsTest,ExecutionTimeComparisonTest,MaxExecutionTimeVerifierTest' 2>&1 | tee "$GITHUB_WORKSPACE/pit-output-control.log"
+        env:
+          MAVEN_OPTS: "-Xmx1024m"
+
+      - name: PIT run 1 of 2 (K=2)
+        working-directory: quickperf/core
+        run: |
+          set -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/pit-output/run1"
+          mvn -B test-compile org.pitest:pitest-maven:1.17.4:mutationCoverage \
+            -DtargetClasses='${{ inputs.target_classes }}' \
+            -DtargetTests='${{ inputs.target_tests }}' \
+            -DoutputFormats=XML \
+            -DtimestampedReports=false \
+            -Dthreads=1 2>&1 | tee "$GITHUB_WORKSPACE/pit-output/run1/pit.log"
+          cp target/pit-reports/mutations.xml "$GITHUB_WORKSPACE/pit-output/run1/mutations.xml"
+          ls -l "$GITHUB_WORKSPACE/pit-output/run1/"
+        env:
+          MAVEN_OPTS: "-Xmx1024m"
+
+      - name: PIT run 2 of 2 (K=2)
+        working-directory: quickperf/core
+        run: |
+          set -o pipefail
+          rm -rf target/pit-reports
+          mkdir -p "$GITHUB_WORKSPACE/pit-output/run2"
+          mvn -B test-compile org.pitest:pitest-maven:1.17.4:mutationCoverage \
+            -DtargetClasses='${{ inputs.target_classes }}' \
+            -DtargetTests='${{ inputs.target_tests }}' \
+            -DoutputFormats=XML \
+            -DtimestampedReports=false \
+            -Dthreads=1 2>&1 | tee "$GITHUB_WORKSPACE/pit-output/run2/pit.log"
+          cp target/pit-reports/mutations.xml "$GITHUB_WORKSPACE/pit-output/run2/mutations.xml"
+          ls -l "$GITHUB_WORKSPACE/pit-output/run2/"
+        env:
+          MAVEN_OPTS: "-Xmx1024m"
+
+      - name: Record control log into artifact dir
+        if: always()
+        run: |
+          mkdir -p pit-output
+          cp pit-output-control.log pit-output/control.log 2>/dev/null || true
+          ls -R pit-output || true
+
+      - name: Upload PIT artifact (mutations.xml x2 + logs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pit-real-run
+          path: pit-output/
+          if-no-files-found: warn
