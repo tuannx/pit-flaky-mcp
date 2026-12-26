@@ -20,10 +20,13 @@ pit-flaky-mcp (mutation axis).
 | `DESIGN.md` | Tool specs, the deterministic prediction model, three-axis composition |
 | `src/core.py` | All tool logic as pure functions (stdlib only) |
 | `src/server.py` | MCP stdio server (JSON-RPC) exposing the tools |
+| `src/usage_guide.md` | Agent usage guide — the single source of truth the server returns |
+| `src/guide.py` | Loads `usage_guide.md` for initialize, resources, and prompts |
 | `tests/test_core.py` | v0.1 unit tests (parser, classifier, fork_scan) |
 | `tests/test_v02.py` | v0.2 unit tests (pit_run, stability, ranking, hardening, e2e scenario) |
 | `tests/test_v03.py` | v0.3 hard tests (determinism hashes, edge cases) |
 | `tests/test_mcp_smoke.py` | v0.3 MCP stdio protocol smoke test |
+| `tests/test_usage_guide.py` | Fetches the usage guide over MCP stdio (initialize, resource, prompt) |
 | `tests/test_v04.py` | v0.4 parallel-layer tests (determinism, failure isolation, worker cap) |
 | `scripts/self_dogfood.py` | Runs the repo's own suite K times through the stability classifier; `--parallel` / `--compare` modes in v0.4 |
 | `tests/test_v05.py` | v0.5 pytest-axis tests (JUnit parser, T1–T9 classifier, hash-pinned hunt, real-pytest fixture hunt) |
@@ -40,6 +43,11 @@ pit-flaky-mcp (mutation axis).
 python3 src/server.py            # MCP over stdio
 python3 -m unittest discover -s tests -v   # all tests
 ```
+
+A connecting client receives the usage guide from the server itself:
+`initialize` returns it in `instructions`, resource `pit-flaky://usage-guide`
+returns the same text, and prompt `usage_guide` returns the same text.
+The file `src/usage_guide.md` is the only copy of that guide.
 
 ## v0.1 (scaffold)
 
@@ -243,6 +251,25 @@ GitHub-hosted runner — full evidence in `dogfood/real-pit-quickperf.md`:
 `pit_run` still returns `executed: false` — by design, it is a pure
 plan builder; the execution it plans is now recorded as real in
 `dogfood/`.
+
+## Usage guide served over MCP
+
+The knowledge previously spread across `README.md`, `DESIGN.md`,
+`FORK-AUDIT.md`, and `dogfood/` is gathered into one agent-facing
+guide, `src/usage_guide.md`. The MCP server serves that file without
+changing the six tools or the classifiers:
+
+- `initialize` includes the guide in `result.instructions`
+- `resources/list` + `resources/read` expose `pit-flaky://usage-guide`
+- `prompts/list` + `prompts/get` expose `usage_guide`
+
+The guide states the language limits (PIT is JVM-only; the R1–R9
+classifier is language-agnostic; there is no adapter for Stryker,
+mutmut, or cargo-mutants; `pytest_flaky_hunt` is JUnit flaky hunting,
+not mutation testing), the call order for each axis, K ≥ 2 with K ≥ 3
+recommended, timeouts never counted as kills, and `pit_run` as a plan
+builder with `executed: false`. Tests in `tests/test_usage_guide.py`
+fetch the guide over stdio.
 
 ## Overall verdict
 

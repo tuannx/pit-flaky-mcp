@@ -6,6 +6,10 @@ Tools: pit_run (run-plan builder; execution honestly marked),
 pit_report_parse, flaky_predict, mutant_stability_check, fork_scan,
 pytest_flaky_hunt (v0.5: K-run flaky classification for Python suites).
 
+The agent usage guide is served from src/usage_guide.md as
+initialize.instructions, resource pit-flaky://usage-guide, and prompt
+usage_guide.
+
 Run:  python3 src/server.py        (speaks MCP over stdin/stdout)
 Test: python3 -m unittest discover -s tests -v   (from repo root)
 """
@@ -15,6 +19,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core  # noqa: E402
+import guide  # noqa: E402
 
 TOOLS = [
     {
@@ -122,14 +127,27 @@ def call_tool(name, args):
     raise ValueError(f"unknown tool: {name}")
 
 
+def _rpc_error(mid, code, message, data=None):
+    err = {"code": code, "message": message}
+    if data is not None:
+        err["data"] = data
+    return {"jsonrpc": "2.0", "id": mid, "error": err}
+
+
 def handle(msg):
     method = msg.get("method", "")
     mid = msg.get("id")
     if method == "initialize":
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": "2024-11-05",
-            "capabilities": {"tools": {}},
-            "serverInfo": {"name": "pit-flaky-mcp", "version": "0.5.0"}}}
+            "capabilities": {
+                "tools": {},
+                "resources": {},
+                "prompts": {},
+            },
+            "serverInfo": {"name": "pit-flaky-mcp", "version": "0.5.0"},
+            "instructions": guide.load_usage_guide(),
+        }}
     if method == "notifications/initialized":
         return None
     if method == "tools/list":
@@ -143,8 +161,40 @@ def handle(msg):
         except Exception as e:  # surfaced as MCP tool error, never swallowed
             return {"jsonrpc": "2.0", "id": mid, "result": {
                 "content": [{"type": "text", "text": f"error: {e}"}], "isError": True}}
-    return {"jsonrpc": "2.0", "id": mid,
-            "error": {"code": -32601, "message": f"method not found: {method}"}}
+    if method == "resources/list":
+        return {"jsonrpc": "2.0", "id": mid, "result": {
+            "resources": [guide.resource_descriptor()]}}
+    if method == "resources/templates/list":
+        return {"jsonrpc": "2.0", "id": mid, "result": {"resourceTemplates": []}}
+    if method == "resources/read":
+        params = msg.get("params") or {}
+        uri = params.get("uri")
+        if uri != guide.RESOURCE_URI:
+            return _rpc_error(mid, -32002, "Resource not found", {"uri": uri})
+        text = guide.load_usage_guide()
+        return {"jsonrpc": "2.0", "id": mid, "result": {
+            "contents": [{
+                "uri": guide.RESOURCE_URI,
+                "mimeType": guide.GUIDE_MIME,
+                "text": text,
+            }]}}
+    if method == "prompts/list":
+        return {"jsonrpc": "2.0", "id": mid, "result": {
+            "prompts": [guide.prompt_descriptor()]}}
+    if method == "prompts/get":
+        params = msg.get("params") or {}
+        name = params.get("name")
+        if name != guide.PROMPT_NAME:
+            return _rpc_error(mid, -32602, f"unknown prompt: {name}")
+        text = guide.load_usage_guide()
+        return {"jsonrpc": "2.0", "id": mid, "result": {
+            "description": guide.prompt_descriptor()["description"],
+            "messages": [{
+                "role": "user",
+                "content": {"type": "text", "text": text},
+            }],
+        }}
+    return _rpc_error(mid, -32601, f"method not found: {method}")
 
 
 def main():
