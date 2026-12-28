@@ -55,12 +55,27 @@ def parse_pit_report(xml_text):
             n_tests = int(m.get("numberOfTestsRun", ""))
         except ValueError:
             n_tests = None
+        def first_int(path, fallback):
+            el = m.find(path)
+            if el is None:
+                el = m.find(fallback)
+            if el is None or not el.text:
+                return None
+            try:
+                return int(el.text.strip())
+            except ValueError:
+                return None
+        index = first_int("indexes/index", "index")
+        block = first_int("blocks/block", "block")
         mutations.append({
             "mutated_class": text("mutatedClass"),
             "mutated_method": text("mutatedMethod"),
+            "method_description": text("methodDescription"),
             "source_file": text("sourceFile"),
             "line": line,
             "mutator": text("mutator"),
+            "index": index,
+            "block": block,
             "status": m.get("status", ""),
             "detected": m.get("detected", "") == "true",
             "killing_test": text("killingTest"),
@@ -75,7 +90,9 @@ def parse_pit_report(xml_text):
 
 def pair_outcomes_from_reports(reports):
     """Build classifier input pairs from K parsed PIT reports (list of dicts
-    from parse_pit_report). A mutant is keyed by class+method+line+mutator;
+    from parse_pit_report). A mutant is keyed by
+    class+method+line+mutator+index+block (index/block prevent collisions when
+    Java or Kotlin bytecode emits multiple mutations on the same source line);
     its outcome in a run is the status PIT recorded in that run's report.
     Mutants absent from a run's report count as NO_COVERAGE for that run."""
     keys = []
@@ -84,7 +101,8 @@ def pair_outcomes_from_reports(reports):
     for rep in reports:
         by_key = {}
         for m in rep["mutations"]:
-            key = (m["mutated_class"], m["mutated_method"], m["line"], m["mutator"])
+            key = (m["mutated_class"], m["mutated_method"], m["line"], m["mutator"],
+                   m.get("index"), m.get("block"))
             by_key[key] = m["status"]
             if key not in seen:
                 seen.add(key)
@@ -93,8 +111,11 @@ def pair_outcomes_from_reports(reports):
     pairs = []
     for key in keys:
         runs = [run.get(key, NO_COVERAGE) for run in per_run]
+        mid = f"{key[0]}#{key[1]}:{key[2]} [{key[3]}]"
+        if key[4] is not None or key[5] is not None:
+            mid += f" @{key[4]}:{key[5]}"
         pairs.append({
-            "mutant_id": f"{key[0]}#{key[1]}:{key[2]} [{key[3]}]",
+            "mutant_id": mid,
             "test": "",  # killing test varies per run; pair identity is the mutant
             "runs": runs,
             "control_runs": [],
@@ -256,7 +277,11 @@ def pit_run_plan(repo_path, build, target_classes, target_tests=None, runs=3,
         "preconditions": (
             ["pitest Gradle plugin (info.solidsoft.pitest) must be applied in the target build"]
             if build == "gradle" else
-            ["JDK + Maven on PATH; pitest-maven plugin resolves from Maven Central"]),
+            [
+                "JDK + Maven on PATH; pitest-maven plugin resolves from Maven Central",
+                "If Surefire argLine references an unresolved placeholder (e.g. ${surefireArgLine}), pass -DsurefireArgLine='-Xmx256m'",
+                "For JUnit 5 / Kotlin projects, use pitest-junit5-plugin >= 1.2.3 to align junit-platform-engine/launcher",
+            ]),
         "executed": False,
         "execution_note": "plan only — this builder never executes anything; "
                           "execution is a separate step the caller performs and "

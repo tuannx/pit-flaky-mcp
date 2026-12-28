@@ -85,7 +85,10 @@ Tests: `python3 -m unittest discover -s tests` — **28 tests total (14 v0.1 +
   produces byte-identical canonical JSON across 10 in-process repetitions
   and across 3 subprocesses with different hash seeds. Pinned SHA-256 of
   the parse+classify+scan pipeline over the fixture:
-  `1dde4ce39b9e50e91a30b632390d7904e93853db68f9b7342e8fb802ccc71a73`.
+  `5fbe8fd64c774c764fdc253eaa7275212de434850a7aab60128ee692f32937b7`
+  (updated from `1dde4ce3...` after `parse_pit_report` added
+  `method_description`/`index`/`block` and `mutant_id` appended
+  `@index:block` to avoid collisions on real Java/Kotlin PIT reports).
 - **Edge cases:** empty/blank/non-XML input raises `ValueError`; single
   `<mutation>` root parses; non-numeric `lineNumber`/`numberOfTestsRun`
   degrade to `None`; duplicate mutations are preserved by the parser and
@@ -164,7 +167,7 @@ Full evidence: `dogfood/parallel-dogfood-k5.json`.
 **Tests — 70 total, all passing** (`tests/test_v04.py` added):
 parallel-vs-sequential executor output identical after stripping
 measured fields; reports collected from parallel jobs reproduce the
-pinned v0.3 pipeline SHA-256 (`1dde4ce3…`) exactly; failure isolation
+pinned pipeline SHA-256 (`5fbe8fd6…`) exactly; failure isolation
 (crash + hang among good jobs — good jobs still classified, failed runs
 labelled by the existing rules); worker cap respected and parallelism
 real (peak concurrency measured from job timestamps == cap of 2);
@@ -232,10 +235,10 @@ GitHub-hosted runner — full evidence in `dogfood/real-pit-quickperf.md`:
 - Both real `mutations.xml` reports are committed under
   `dogfood/real-pit/` and were fed through this repo's own
   `pit_report_parse` → `pair_outcomes_from_reports` → `flaky_predict`:
-  124 paired mutants → **90 `KILLED_CONFIRMED`, 6 `SURVIVED_CONFIRMED`,
-  28 `UNKNOWN` (NEVER_COVERED), 0 `FLAKY_SUSPECT`**;
-  `pipeline_verdict: pass` (full output:
-  `dogfood/real-pit/classifier-output.json`).
+  124 paired mutants (pre-`@index:block` fix; 12 same-line collisions) →
+  **90 `KILLED_CONFIRMED`, 6 `SURVIVED_CONFIRMED`, 28 `UNKNOWN`
+  (NEVER_COVERED), 0 `FLAKY_SUSPECT`**; `pipeline_verdict: pass` (full
+  output: `dogfood/real-pit/classifier-output.json`).
 - One runner-only lesson recorded: quickperf must be built from its
   repo root (`-pl core`); building inside `core/` fails the parent
   pom's license-header check before PIT ever starts.
@@ -243,6 +246,31 @@ GitHub-hosted runner — full evidence in `dogfood/real-pit-quickperf.md`:
 `pit_run` still returns `executed: false` — by design, it is a pure
 plan builder; the execution it plans is now recorded as real in
 `dogfood/`.
+
+## Real JVM K=2 dogfood (2026-12-28)
+
+Real PIT 1.17.4 K=2 runs were executed on macOS (unsandboxed) across 3 real
+JVM repos — 2 Java and 1 Kotlin — and classified through `pit-flaky-mcp`
+(`dogfood/real-jvm-k2/` + `dogfood/real-jvm-k2-summary.json`):
+
+| Project | Stack | Scope | Control | Mutations / Pairs | Result |
+|---|---|---|---|---|---|
+| `quickperf` | Java/Maven (JDK 17) | `ExecutionTimeFormatter` | 30/30 | 58 / 58 (0 collisions) | 49 `KILLED_CONFIRMED`, 9 `SURVIVED_CONFIRMED` (4 `killingTest` diffs) |
+| `HikariCP` | Java/Maven (JDK 17) | `FastList`, `UtilityElf` | 13/13 | 74 / 74 (0 collisions) | 31 `KILLED_CONFIRMED`, 12 `SURVIVED_CONFIRMED`, 31 `UNKNOWN` (8 diffs) |
+| `embabel-agent-ai` | Kotlin/Maven (JDK 21) | `ThinkingDetector`, `JsonResponseText*` | 34/34 | 88 / 88 (0 collisions) | 65 `KILLED_CONFIRMED`, 23 `SURVIVED_CONFIRMED` (byte-identical) |
+
+Findings fixed directly in `pit-flaky-mcp`:
+- **Nested XML tags:** PIT 1.17.4 emits `<indexes><index>N</index></indexes>`
+  and `<blocks><block>N</block></blocks>`. `parse_pit_report` now parses both
+  nested and flat forms plus `method_description`, and
+  `pair_outcomes_from_reports` appends `@index:block` to `mutant_id`
+  (eliminating 11 collisions on `quickperf`, 3 on `HikariCP`, and 30 on Kotlin
+  `embabel-agent-ai`).
+- **Real-world Maven hints in `pit_run_plan`:** pass
+  `-DsurefireArgLine='-Xmx256m'` when Surefire uses an unresolved
+  `${surefireArgLine}` placeholder (`HikariCP`), and use
+  `pitest-junit5-plugin >= 1.2.3` on JUnit 5 / Kotlin builds
+  (`embabel-agent-ai`).
 
 ## Overall verdict
 
@@ -255,8 +283,9 @@ minion could not communicate with its parent inside the sandbox VM
 own evidence (70/70 tests; measured 2.003× dogfood speedup with
 byte-identical classification). v0.5's pytest axis is `pass` on its own
 evidence (95/95 tests; real-pytest dogfood hunts at K=3, all labels
-correct, sequential ≡ parallel). v0.6 (above) closes the last gap —
-real PIT execution at K=2 with the real reports parsed and classified
-by this repo's own code — so the verdict moves from `warn` to `pass`.
+correct, sequential ≡ parallel). v0.6 closes the real-PIT gap on GitHub
+Actions (`dogfood/real-pit/`), and the 2026-12-28 macOS dogfood extends
+it across Java and Kotlin (`dogfood/real-jvm-k2/`) with 0 `mutant_id`
+collisions across all 220 real mutations (`tests/test_real_pit.py`).
 The historical `warn`-era record stays in
 `dogfood/quickperf-pit-attempt.md`.

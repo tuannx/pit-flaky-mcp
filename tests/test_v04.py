@@ -17,10 +17,11 @@ import core  # noqa: E402
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 FIXTURE = os.path.join(ROOT, "fixtures", "sample-pit-report.xml")
 
-# Pinned in README (v0.3): SHA-256 of the parse+classify+scan pipeline
-# over the fixture — {'rep', 'pred' over [rep, rep], 'scan'}.
+# Updated from v0.3 hash (1dde4ce3...) after parse_pit_report began extracting
+# method_description/index/block and pair_outcomes_from_reports appended
+# @index:block to mutant_id to prevent collisions on real Java/Kotlin reports.
 PINNED_PIPELINE_SHA256 = \
-    "1dde4ce39b9e50e91a30b632390d7904e93853db68f9b7342e8fb802ccc71a73"
+    "5fbe8fd64c774c764fdc253eaa7275212de434850a7aab60128ee692f32937b7"
 
 COPY_FIXTURE = (f"import shutil; "
                 f"shutil.copy({os.path.abspath(FIXTURE)!r}, 'mutations.xml')")

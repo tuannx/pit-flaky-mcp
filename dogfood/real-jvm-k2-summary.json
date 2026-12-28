@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-28",
+  "k": 2,
+  "projects": {
+    "embabel-agent-ai": {
+      "collisions": 0,
+      "control_tests_passed": 34,
+      "counts_by_label": {
+        "KILLED_CONFIRMED": 65,
+        "SURVIVED_CONFIRMED": 23
+      },
+      "counts_by_status_run1": {
+        "KILLED": 65,
+        "SURVIVED": 23
+      },
+      "counts_by_status_run2": {
+        "KILLED": 65,
+        "SURVIVED": 23
+      },
+      "mutations_per_run": 88,
+      "pairs_classified": 88,
+      "pipeline_verdict": "pass",
+      "pit_version": "1.17.4 + pitest-junit5-plugin 1.2.3",
+      "raw_mutation_field_diffs": 0,
+      "run1_sha256": "12bbe28897d2d58ade56d94b25528a53848cfa5f7e6fee9fb71d4108f12cbc9d",
+      "run2_sha256": "12bbe28897d2d58ade56d94b25528a53848cfa5f7e6fee9fb71d4108f12cbc9d",
+      "stack": "Kotlin/Maven (JDK 21)",
+      "target_classes": "com.embabel.common.ai.converters.streaming.support.ThinkingDetector,com.embabel.common.ai.converters.JsonResponseText*",
+      "target_tests": "com.embabel.common.ai.converters.streaming.support.ThinkingDetectorTest*,com.embabel.common.ai.converters.JsonResponseTextTest",
+      "xml_byte_identical": true
+    },
+    "hikaricp": {
+      "collisions": 0,
+      "control_tests_passed": 13,
+      "counts_by_label": {
+        "KILLED_CONFIRMED": 31,
+        "SURVIVED_CONFIRMED": 12,
+        "UNKNOWN": 31
+      },
+      "counts_by_status_run1": {
+        "KILLED": 31,
+        "NO_COVERAGE": 31,
+        "SURVIVED": 12
+      },
+      "counts_by_status_run2": {
+        "KILLED": 31,
+        "NO_COVERAGE": 31,
+        "SURVIVED": 12
+      },
+      "mutations_per_run": 74,
+      "pairs_classified": 74,
+      "pipeline_verdict": "pass",
+      "pit_version": "1.17.4",
+      "raw_mutation_field_diffs": 8,
+      "run1_sha256": "06ae591b8bf7b0e16c3937e5d128f4f91c76a34f7b5bee6a5f3d9c6bee54ed55",
+      "run2_sha256": "3792a06bc37de018d1b5a3a3982d86e1ba53ce7efd4a8a3e0c42f9705b83dda2",
+      "stack": "Java/Maven (JDK 17)",
+      "target_classes": "com.zaxxer.hikari.util.FastList,com.zaxxer.hikari.util.UtilityElf",
+      "target_tests": "com.zaxxer.hikari.util.TestFastList,com.zaxxer.hikari.util.UtilityElfTest",
+      "xml_byte_identical": false
+    },
+    "quickperf": {
+      "collisions": 0,
+      "control_tests_passed": 30,
+      "counts_by_label": {
+        "KILLED_CONFIRMED": 49,
+        "SURVIVED_CONFIRMED": 9
+      },
+      "counts_by_status_run1": {
+        "KILLED": 49,
+        "SURVIVED": 9
+      },
+      "counts_by_status_run2": {
+        "KILLED": 49,
+        "SURVIVED": 9
+      },
+      "mutations_per_run": 58,
+      "pairs_classified": 58,
+      "pipeline_verdict": "pass",
+      "pit_version": "1.17.4",
+      "raw_mutation_field_diffs": 4,
+      "run1_sha256": "2d06d38f5e0087d0e92cada4037cb337fa3afde6592da32b525174fa32e14852",
+      "run2_sha256": "788820c3eb1e16f88bc17b2dc7661aebbbfe4b4b590c4cd052b0f7f955494658",
+      "stack": "Java/Maven (JDK 17)",
+      "target_classes": "org.quickperf.time.ExecutionTimeFormatter",
+      "target_tests": "org.quickperf.time.*",
+      "xml_byte_identical": false
+    }
+  }
+}

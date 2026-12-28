@@ -76,3 +76,11 @@ real output; PIT's coverage minion cannot talk to its parent in this
 VM. Next step: rerun the identical command on a machine without the
 sandbox's process-channel interference (e.g. Tony's Mac) — the command
 is the one in run (2) above.
+
+## Resolution on macOS (2026-12-28)
+
+Resolved on an unsandboxed Mac (Corretto JDK 17.0.17, Maven 3.9.9, PIT 1.17.4):
+- Control run: **30/30 passed** (`BUILD SUCCESS`).
+- PIT run 1 & run 2: **58 mutations, 49 killed (84%), 57/57 line coverage (100%)**, ~1s each.
+- Evidence saved in `dogfood/real-jvm-k2/quickperf/run{1,2}-mutations.xml` (42,504 B and 42,598 B; 4 mutations changed `killingTest` between identical runs, status remained identical).
+- Alongside `quickperf`, real PIT K=2 runs were also completed on `HikariCP` (Java/Maven, 74 mutations) and `embabel-agent-ai` (Kotlin/Maven, 88 mutations); see `dogfood/real-jvm-k2-summary.json`.
